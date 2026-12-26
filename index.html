@@ -62,7 +62,7 @@ dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width
 #cmp div{display:grid;grid-template-columns:1fr auto;margin:8px 0}#cmp i{grid-column:1/-1;height:10px;background:var(--hot);border-radius:5px;transform-origin:right;animation:grow .7s var(--ease) both}#cmp div:first-child i{background:var(--soft)}#cmp div:nth-child(2) i{animation-delay:.08s}#cmp div:nth-child(3) i{animation-delay:.16s}#cmp div:nth-child(4) i{animation-delay:.24s}
 .buy{margin:14px 0}.buy a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 150px;background:var(--ink);color:var(--dark);font-weight:800;text-decoration:none}
 dialog input,dialog button{background:var(--bg)}dialog .main{background:var(--sun)}#target{width:110px}label{font-weight:600}
-#rail{margin-bottom:28px}#rail>div{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#push{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:14px 18px;margin-bottom:20px}#ptext{flex:1 1 210px}#pbtn{flex:none}#rail{margin-bottom:28px}#rail>div{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #rail article{flex:0 0 clamp(118px,30vw,150px);scroll-snap-align:start}#rail h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rail .price{font-size:18px}#rail s{font-size:13px}#rail .sticker{left:4px;top:-8px;font-size:18px}
 #tools{justify-content:space-between}#tools h2{flex:1 1 auto}#tools select{padding-inline:10px}#lucky{border-color:var(--sun);color:var(--sun)}
 #verdict{border-radius:14px;padding:12px 16px;margin-bottom:12px;background:var(--bg)}#verdict b{display:block;font:400 24px/1.3 Lalezar,Cairo,sans-serif}#verdict.buy{background:var(--sun);color:var(--dark)}#verdict.near b{color:var(--sun)}#verdict.wait b{color:var(--hot)}
@@ -77,7 +77,7 @@ footer{background:var(--deep);padding-block:26px 34px}footer h2{color:var(--sun)
 <header class="in"><h1>صياد العروض</h1><select id="cur" aria-label="العملة"></select></header>
 <section id="hero" class="in" aria-label="أقوى العروض"><div id="hback" aria-hidden="true"></div><div id="hbox"><div id="htxt"></div><div id="hcov"></div></div><div id="dots"></div></section>
 <div id="bar" class="in"><div class="row"><input id="q" type="search" placeholder="ابحث عن لعبة" aria-label="ابحث عن لعبة"><nav id="tabs" aria-label="أقسام التطبيق"><button data-tab="all"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>الرئيسية</span></button><button data-tab="sale"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8z"/><circle cx="8.5" cy="8.5" r="1"/></svg><span>خصومات</span></button><button data-tab="best"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 4-4 6 7M20 11v5h-5"/></svg><span>أعلى خصم</span></button><button data-tab="mine"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg><span>المتابعة</span><em id="mineN" hidden></em></button></nav></div></div>
-<main class="in"><section id="alerts" aria-live="polite" hidden></section><section id="rail" aria-label="بأقل سعر مسجّل" hidden></section>
+<main class="in"><section id="alerts" aria-live="polite" hidden></section><section id="push" hidden><span id="ptext"></span><button id="pbtn"></button></section><section id="rail" aria-label="بأقل سعر مسجّل" hidden></section>
 <div class="row" id="tools"><h2 id="count"></h2><select id="cap" aria-label="الميزانية"></select><select id="sort" aria-label="الترتيب"><option value="">الترتيب المقترح</option><option value="cheap">الأرخص أولًا</option><option value="cut">أعلى خصم أولًا</option><option value="name">حسب الاسم</option></select><button id="lucky">فاجئني</button></div>
 <p id="find" role="status"></p>
 <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><p><button id="more" hidden>عرض المزيد</button></p></main>
@@ -164,9 +164,9 @@ function draw(){
  const rk=B.map(g=>g.id).join()+cur+(Object.keys(SHEET).length>0);$('rail').hidden=!B.length;
  if(B.length&&rk!==railKey){railKey=rk;$('rail').innerHTML='<h2>بأقل سعر مسجّل</h2><div>'+B.map(g=>`<article><button class="cover" data-open="${esc(g.id)}" aria-label="تفاصيل ${esc(g.name)}">${pic(g)}<span class="sticker">-${cut(g)}%</span></button><h3>${esc(g.name)}</h3><div class="price">${usd(g.price)} <s>${usd(g.base)}</s></div></article>`).join('')+'</div>'}const L=q?O.slice(0,most):O;
  const view=tab+!!q;$('list').className=view!==shownView&&at?'enter':'';if(at)shownView=view;
- $('list').innerHTML=L.map((g,i)=>{const [t,c]=tip(g),id=esc(g.id);return `<article style="--i:${i}"><button class="cover" data-open="${id}" aria-label="تفاصيل ${esc(g.name)}">${pic(g)}${g.price<g.base?`<span class="sticker">-${cut(g)}%</span>`:''}</button><h3>${esc(g.name)}</h3>${g.price==null?'':`<div class="price">${usd(g.price)} ${g.price<g.base?`<s>${usd(g.base)}</s>`:''}</div>`}<div class="tip ${c}">${t}</div><button data-open="${id}" aria-pressed="${has(g)}"${g.id===fresh?' class="pop"':''}>${has(g)?`أتابعها عند ${usd(T[g.id])}`:g.price==null?'حدّد سعرك':'نبّهني'}</button></article>`}).join('')||(state==='busy'?'':'<p>لا توجد ألعاب هنا. جرّب اسمًا آخر، أو ارفع الميزانية، أو ارجع إلى «الرئيسية».</p>');
+ $('list').innerHTML=L.map((g,i)=>{const [t,c]=tip(g),id=esc(g.id);return `<article style="--i:${i}"><button class="cover" data-open="${id}" aria-label="تفاصيل ${esc(g.name)}">${pic(g)}${g.price<g.base?`<span class="sticker">-${cut(g)}%</span>`:''}</button><h3>${esc(g.name)}</h3>${g.price==null?'':`<div class="price">${usd(g.price)} ${g.price<g.base?`<s>${usd(g.base)}</s>`:''}</div>`}<div class="tip ${c}">${t}</div><button data-open="${id}" aria-pressed="${has(g)}"${g.id===fresh?' class="pop"':''}>${has(g)?`أتابعها عند ${usd(T[g.id])}`:g.price==null?'حدّد سعرك':'نبّهني'}</button></article>`}).join('')||(state==='busy'?'':'<p>'+(tab==='mine'&&!q&&!cap?'لا تتابع أي لعبة بعد. اضغط «نبّهني» تحت اللعبة التي تريدها.':'لا توجد ألعاب هنا. جرّب اسمًا آخر، أو ارفع الميزانية، أو ارجع إلى «الرئيسية».')+'</p>');
  $('find').textContent=q.length<3?'':{busy:ALL?'':'جاري تحميل ألعاب ستيم، لأول مرة فقط…',ar:'لم نتعرف على الاسم بالعربي. جرّب كتابته بالإنجليزي.',off:ALL?(total?`عدد النتائج: ${total}، والأشهر أولًا.`:'لم نجد هذه اللعبة. قد تكون مجانية أو VR أو غير موجودة على ستيم.'):'تعذّر تحميل كل الأسماء. حدّث الصفحة وحاول مرة أخرى.',done:total?`عدد النتائج: ${total}، والأشهر أولًا.`:'لم نجد هذه اللعبة. قد تكون مجانية أو VR أو غير موجودة على ستيم.'}[state]||'';
- $('more').hidden=!q||total<=most;
+ $('more').hidden=!q||total<=most;pushBox();
  if(cap||by)top5=[];else top5=G.filter(g=>g.price!=null&&g.price<g.base&&!X[g.id]).sort((a,b)=>a.price/a.base-b.price/b.base).filter((g,i,A)=>{const s=g=>words(g.name).slice(0,2).join('').replace(/\d+$/,'').slice(0,9);return A.findIndex(x=>s(x)===s(g))===i}).slice(0,5);hero();
 }
 function show(id){const g=game(id);open=id;$('dt').textContent=g.name;$('dcov').innerHTML=pic(g);
@@ -180,7 +180,29 @@ function show(id){const g=game(id);open=id;$('dt').textContent=g.name;$('dcov').
  $('quick').innerHTML=Q.map(([n,p])=>`<button type="button" data-set="${(p*CUR[cur][0]).toFixed(2)}">${n}: ${usd(p)}</button>`).join('');
  $('tl').textContent=g.price==null?`السعر المطلوب (${CUR[cur][1]})`:`نبّهني إذا وصل السعر (${CUR[cur][1]}) لهذا الحد أو أقل`;
  const f=CUR[cur][0];$('target').value=T[id]!=null?+(T[id]*f).toFixed(2):g.price==null?'':Math.max(1,Math.floor((g.low??g.price*.8)*f));$('drop').hidden=!has(g);$('dlg').showModal()}
-const commit=()=>{const g=game(open);if(has(g)&&!G.includes(g)){X[g.id]=g;G.push(g)}save();keep();$('dlg').close();fresh=open;draw();fresh=null;toast(has(g)?`تمت متابعة ${g.name}`:`تم إلغاء متابعة ${g.name}`)};
+const commit=()=>{const g=game(open);if(has(g)&&!G.includes(g)){X[g.id]=g;G.push(g)}save();keep();sync();$('dlg').close();fresh=open;draw();fresh=null;toast(has(g)?`تمت متابعة ${g.name}`:`تم إلغاء متابعة ${g.name}`)};
+// phone notifications: the alert service (push/worker.js) keeps this device's targets and sends them
+const PUSH='';
+const can=!!PUSH&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+// on iPhone they exist only once the app is on the home screen
+const iphone=!!PUSH&&!can&&/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0&&!matchMedia('(display-mode:standalone)').matches;
+let sub=null,busy=false;
+const tell=(p,b)=>fetch(PUSH+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw 0});
+const wants=()=>({sub:sub.toJSON(),cur,watches:Object.entries(T).slice(0,100).map(([k,t])=>{const g=game(k);return[+k,t,g&&g.price!=null&&g.price<=t+.005?1:0]})});
+let st;const sync=()=>{clearTimeout(st);if(sub)st=setTimeout(()=>tell('/sync',wants()).catch(()=>{}),800)};
+function pushBox(){const d=can&&Notification.permission==='denied',n=G.some(has);
+ $('push').hidden=!(can||iphone)||!(tab==='mine'||tab==='all'&&n&&!sub&&!d&&!$('q').value.trim());
+ $('ptext').textContent=iphone?'لتصلك الإشعارات، أضف التطبيق إلى الشاشة الرئيسية من زر المشاركة في Safari، ثم افتحه من أيقونته.':d?'الإشعارات متوقفة. يمكنك السماح بها من إعدادات جهازك.':sub?'الإشعارات مفعّلة على هذا الجهاز.':'فعّل الإشعارات ليصلك تنبيه حتى والتطبيق مغلق.';
+ $('pbtn').hidden=iphone||d;$('pbtn').disabled=busy;$('pbtn').className=sub?'':'main';$('pbtn').textContent=busy?'لحظة…':sub?'إيقاف':'تفعيل الإشعارات'}
+$('pbtn').onclick=async()=>{if(busy)return;const on=!sub;let s=sub;
+ try{if(on){const ask=Notification.requestPermission();busy=true;pushBox();if(await ask!=='granted')return;
+   const w=await navigator.serviceWorker.ready,{key}=await fetch(PUSH+'/key').then(r=>{if(!r.ok)throw 0;return r.json()});
+   s=await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});
+   sub=s;try{await tell('/sync',wants())}catch(e){sub=null;await s.unsubscribe();throw e}toast('تم تفعيل الإشعارات')}
+  else{busy=true;pushBox();await tell('/stop',{endpoint:s.endpoint});await s.unsubscribe();sub=null;toast('تم إيقاف الإشعارات')}
+ }catch{toast('تعذّر الاتصال. حاول مرة أخرى.')}finally{busy=false;pushBox()}};
+const jump=id=>{if(id&&game(id)&&!$('dlg').open)show(id)};
+if(can)navigator.serviceWorker.addEventListener('message',e=>jump(e.data?.open));
 // live search goes from the visitor's browser straight to CheapShark
 let timer,run=0;
 const API='https://www.cheapshark.com/api/1.0/deals?storeID=1&pageSize=30&';
@@ -207,8 +229,10 @@ $('cap').onchange=$('sort').onchange=()=>{most=40;draw()};
 $('up').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
 addEventListener('scroll',()=>$('up').classList.toggle('on',scrollY>900),{passive:true});
 $('cur').innerHTML=Object.entries(CUR).map(([k,c])=>`<option value="${k}"${k===cur?' selected':''}>${c[1]}</option>`).join('');
-$('cur').onchange=e=>{cur=e.target.value;heroKey='';caps();try{localStorage.setItem('deal-hunter-cur',cur)}catch{}draw()};
+$('cur').onchange=e=>{cur=e.target.value;heroKey='';caps();try{localStorage.setItem('deal-hunter-cur',cur)}catch{}draw();sync()};
 $('drop').onclick=()=>{delete T[open];commit()};$('close').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 async function load(){try{const r=await fetch('prices.json',{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();G=[...d.games];at=d.at;for(const g of d.games)delete X[g.id];add();draw()}catch{draw();if(!at)$('list').innerHTML='<p>تعذّر تحميل الأسعار. حدّث الصفحة بعد قليل.</p>'}}
-load().then(async()=>{const ids=Object.keys(X).filter(k=>k in T);if(ids.length)try{await loadAll();draw();await ask('steamAppID='+ids.slice(0,30));draw()}catch{}});setInterval(load,6e5);
+load().then(async()=>{jump(new URLSearchParams(location.search).get('g'));if(location.search)history.replaceState(null,'',location.pathname);
+ if(can)try{await navigator.serviceWorker.register('sw.js');sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription();pushBox();sync()}catch{}
+ const ids=Object.keys(X).filter(k=>k in T);if(ids.length)try{await loadAll();draw();await ask('steamAppID='+ids.slice(0,30));draw()}catch{}});setInterval(load,6e5);
 }</script></body></html>

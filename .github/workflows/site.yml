@@ -32,7 +32,7 @@ jobs:
           if curl -fsSL -m 20 "${{ steps.pages.outputs.base_url }}/prices.json" -o live.json && node -e "if(!(JSON.parse(require('fs').readFileSync('live.json','utf8')).games.length>50))process.exit(1)"; then mv live.json prices.json; fi
       - name: Update prices (old prices stay if this fails)
         run: node server.js --once || true
-      - run: mkdir site && cp index.html app.webmanifest prices.json games.csv covers.json covers-*.jpg icon-*.png site/
+      - run: mkdir site && cp index.html sw.js app.webmanifest prices.json games.csv covers.json covers-*.jpg icon-*.png site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

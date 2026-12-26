@@ -1,0 +1,9 @@
+{
+  // The alert service. Cloudflare creates the database by itself on the first deploy.
+  "name": "deal-hunter",
+  "main": "push/worker.js",
+  "compatibility_date": "2026-09-01",
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "d1_databases": [{ "binding": "DB" }],
+  "vars": { "SITE": "https://mhijjawi06-code.github.io/deal-hunter/" }
+}
