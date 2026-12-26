@@ -109,8 +109,10 @@ const fit=(k,q)=>{if(!q.j)return 9;if(k.j.includes(q.j)){let best=9;for(let i=0;
 const SHORT={gta:'Grand Theft Auto',cod:'Call of Duty',rdr:'Red Dead Redemption',rdr2:'Red Dead Redemption 2',bg3:'Baldurs Gate 3',fifa:'EA Sports FC',gow:'God of War',tlou:'The Last of Us',mw:'Modern Warfare',ac:'Assassins Creed',re:'Resident Evil'};
 const RANK=new Map();
 // real covers come only from reviewed sheets (8 x 5, see pack_covers.py); every other game shows a title cover
-let SHEET={};
+let SHEET={},ORIG=new Set; // ORIG: covers looked at one by one, shown straight from Steam
+fetch('originals.json').then(r=>r.json()).then(d=>{ORIG=new Set(d);draw()}).catch(()=>{});
 const photo=g=>{const id=g.id,n=SHEET[id];if(Number.isInteger(n))return `<b style="background-image:url(covers-${n/40|0}.jpg);background-position:${n%8/7*100}% ${(n%40/8|0)/4*100}%"></b>`;
+ if(ORIG.has(id))return `<img src="${CDN+id}/library_600x900.jpg" alt="" loading="lazy" onerror="this.remove()">`;
  const a=MADE.get(id);return a?`<img src="${a}" alt="">`:a===undefined?`<i data-art="${esc(id)}"></i>`:''};
 // every other game: its official logo on a wash of its own colours. The picture is shrunk to 3 x 4 dots first, so no figure can be seen.
 // MADE: id -> picture address, or null when there is no usable logo (the title cover stays)
