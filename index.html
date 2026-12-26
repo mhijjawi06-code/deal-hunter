@@ -55,7 +55,7 @@ h3{font-size:16px;line-height:1.35;margin:10px 0 0;direction:ltr;text-align:righ
 .price{font-size:22px;font-weight:800;line-height:1.3}.price bdi,s{white-space:nowrap}s{display:inline-block;color:var(--soft);font-size:15px;font-weight:400}
 .tip{font-size:14px;color:var(--soft);flex:1}.tip.good{color:var(--sun);font-weight:600}
 article>button:last-child{margin-top:6px}article>button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--dark)}.pop{animation:pop .5s var(--ease)}
-.skel{aspect-ratio:2/3;border-radius:12px;background:var(--card);animation:pulse 1.2s infinite alternate}
+.in-art{animation:fade .4s both}.skel{aspect-ratio:2/3;border-radius:12px;background:var(--card);animation:pulse 1.2s infinite alternate}
 dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(94vw,480px);max-height:92dvh;padding:20px}dialog[open]{animation:up .4s var(--ease)}dialog::backdrop{background:#12060fcc}
 @media(max-width:600px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}}
 #dhead{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:12px}#dhead .pic{border-radius:8px}
@@ -71,7 +71,7 @@ dialog input,dialog button{background:var(--bg)}dialog .main{background:var(--su
 #up{position:fixed;inset-inline-start:16px;bottom:18px;z-index:6;width:48px;padding:0;border-radius:50%;background:var(--ink);color:var(--dark);opacity:0;pointer-events:none;transform:translateY(20px)}#up.on{opacity:1;pointer-events:auto;transform:none}#up svg{display:block;margin:auto}
 footer{background:var(--deep);padding-block:26px 34px}footer h2{color:var(--sun);margin-bottom:4px}footer .note{margin:0;max-width:62ch}
 #toast{position:fixed;inset-inline:16px;bottom:22px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--dark);font-weight:600;border-radius:14px;padding:10px 18px;z-index:9;opacity:0;transform:translateY(30px);transition:.35s var(--ease);pointer-events:none}#toast.on{opacity:1;transform:none}
-@keyframes up{from{opacity:0;transform:translateY(22px)}}@keyframes tilt{from{opacity:0;transform:translateX(-40px) rotate(-8deg)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes pop{40%{transform:scale(1.08)}}@keyframes pulse{to{opacity:.45}}
+@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(22px)}}@keyframes tilt{from{opacity:0;transform:translateX(-40px) rotate(-8deg)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes pop{40%{transform:scale(1.08)}}@keyframes pulse{to{opacity:.45}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header class="in"><h1>صياد العروض</h1><select id="cur" aria-label="العملة"></select></header>
@@ -111,7 +111,26 @@ const RANK=new Map();
 // real covers come only from reviewed sheets (8 x 5, see pack_covers.py); every other game shows a title cover
 let SHEET={};
 const photo=g=>{const id=g.id,n=SHEET[id];if(Number.isInteger(n))return `<b style="background-image:url(covers-${n/40|0}.jpg);background-position:${n%8/7*100}% ${(n%40/8|0)/4*100}%"></b>`;
- return ''};
+ const a=MADE.get(id);return a?`<img src="${a}" alt="">`:a===undefined?`<i data-art="${esc(id)}"></i>`:''};
+// every other game: its official logo on a wash of its own colours. The picture is shrunk to 3 x 4 dots first, so no figure can be seen.
+// MADE: id -> picture address, or null when there is no usable logo (the title cover stays)
+const CDN='https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/',MADE=new Map(['637650','292120','359870'].map(k=>[k,null])); // these logos have a drawn figure
+const pull=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const board=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';return x};
+async function make(g){
+ const [logo,art]=await Promise.all([pull(CDN+g.id+'/logo.png'),pull(CDN+g.id+'/capsule_184x69.jpg').catch(()=>null)]);
+ const k=Math.min(1,400/logo.width,400/logo.height),w=Math.max(1,logo.width*k|0),h=Math.max(1,logo.height*k|0),l=board(w,h);l.drawImage(logo,0,0,w,h);
+ const d=l.getImageData(0,0,w,h).data;let x0=w,x1=0,y0=h,y1=0,n=0,sum=0,sq=0;
+ for(let i=0,p=0;i<d.length;i+=4,p++)if(d[i+3]>60){const x=p%w,y=p/w|0,v=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;n++;sum+=v;sq+=v*v}
+ const bw=x1-x0+1,bh=y1-y0+1,mean=sum/n;if(n<250||bw<30||n>bw*bh*.97&&sq/n-mean*mean<60)throw 0; // empty or one flat block
+ const o=board(360,540);o.fillStyle=cover(g)[0];o.fillRect(0,0,360,540);
+ if(art){const m=board(24,32),t=board(3,4);m.drawImage(art,0,0,24,32);t.drawImage(m.canvas,0,0,3,4);o.drawImage(t.canvas,0.5,0.5,2,3,0,0,360,540)}
+ o.fillStyle=mean>95?'#0006':'#ffffff8c';o.fillRect(0,0,360,540);
+ const s=Math.min(302/bw,270/bh);o.drawImage(l.canvas,x0,y0,bw,bh,(360-bw*s)/2,(540-bh*s)/2,bw*s,bh*s);
+ return URL.createObjectURL(await new Promise((ok,no)=>o.canvas.toBlob(b=>b?ok(b):no(),'image/jpeg',.88)))}
+const eye=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){eye.unobserve(e.target);const id=e.target.dataset.art,g=game(id);if(!g||MADE.has(id))continue;MADE.set(id,undefined);
+ make(g).catch(()=>null).then(u=>{MADE.set(id,u);for(const i of document.querySelectorAll(`[data-art="${CSS.escape(id)}"]`))i.outerHTML=u?`<img class="in-art" src="${u}" alt="">`:''})}},{rootMargin:'300px'});
+const scan=()=>{for(const i of document.querySelectorAll('[data-art]'))eye.observe(i)};
 fetch('covers.json').then(r=>r.json()).then(d=>{SHEET=d;draw()}).catch(()=>{});
 const good=t=>t&&typeof t==='object'&&Object.values(t).every(Number.isFinite);
 try{const t=JSON.parse(localStorage.getItem(KEY)),o=JSON.parse(localStorage.getItem('deal-hunter-v1'));
@@ -167,7 +186,7 @@ function draw(){
  $('list').innerHTML=L.map((g,i)=>{const [t,c]=tip(g),id=esc(g.id);return `<article style="--i:${i}"><button class="cover" data-open="${id}" aria-label="تفاصيل ${esc(g.name)}">${pic(g)}${g.price<g.base?`<span class="sticker">-${cut(g)}%</span>`:''}</button><h3>${esc(g.name)}</h3>${g.price==null?'':`<div class="price">${usd(g.price)} ${g.price<g.base?`<s>${usd(g.base)}</s>`:''}</div>`}<div class="tip ${c}">${t}</div><button data-open="${id}" aria-pressed="${has(g)}"${g.id===fresh?' class="pop"':''}>${has(g)?`أتابعها عند ${usd(T[g.id])}`:g.price==null?'حدّد سعرك':'نبّهني'}</button></article>`}).join('')||(state==='busy'?'':'<p>'+(tab==='mine'&&!q&&!cap?'لا تتابع أي لعبة بعد. اضغط «نبّهني» تحت اللعبة التي تريدها.':'لا توجد ألعاب هنا. جرّب اسمًا آخر، أو ارفع الميزانية، أو ارجع إلى «الرئيسية».')+'</p>');
  $('find').textContent=q.length<3?'':{busy:ALL?'':'جاري تحميل ألعاب ستيم، لأول مرة فقط…',ar:'لم نتعرف على الاسم بالعربي. جرّب كتابته بالإنجليزي.',off:ALL?(total?`عدد النتائج: ${total}، والأشهر أولًا.`:'لم نجد هذه اللعبة. قد تكون مجانية أو VR أو غير موجودة على ستيم.'):'تعذّر تحميل كل الأسماء. حدّث الصفحة وحاول مرة أخرى.',done:total?`عدد النتائج: ${total}، والأشهر أولًا.`:'لم نجد هذه اللعبة. قد تكون مجانية أو VR أو غير موجودة على ستيم.'}[state]||'';
  $('more').hidden=!q||total<=most;pushBox();
- if(cap||by)top5=[];else top5=G.filter(g=>g.price!=null&&g.price<g.base&&!X[g.id]).sort((a,b)=>a.price/a.base-b.price/b.base).filter((g,i,A)=>{const s=g=>words(g.name).slice(0,2).join('').replace(/\d+$/,'').slice(0,9);return A.findIndex(x=>s(x)===s(g))===i}).slice(0,5);hero();
+ if(cap||by)top5=[];else top5=G.filter(g=>g.price!=null&&g.price<g.base&&!X[g.id]).sort((a,b)=>a.price/a.base-b.price/b.base).filter((g,i,A)=>{const s=g=>words(g.name).slice(0,2).join('').replace(/\d+$/,'').slice(0,9);return A.findIndex(x=>s(x)===s(g))===i}).slice(0,5);hero();scan();
 }
 function show(id){const g=game(id);open=id;$('dt').textContent=g.name;$('dcov').innerHTML=pic(g);
  const R=g.price==null?[]:[['السعر الكامل',g.base],['ستيم الآن',g.price],...(g.best?[[esc(g.best.store),g.best.price]]:[]),...(g.low!=null?[['أقل سعر مسجّل في أي متجر',g.low]]:[])];
@@ -179,7 +198,7 @@ function show(id){const g=game(id);open=id;$('dt').textContent=g.name;$('dcov').
  const Q=g.price==null?[]:[...(lo!=null&&lo>0?[['أقل سعر',lo]]:[]),['نصف السعر',g.base/2],['ربع السعر',g.base/4]];
  $('quick').innerHTML=Q.map(([n,p])=>`<button type="button" data-set="${(p*CUR[cur][0]).toFixed(2)}">${n}: ${usd(p)}</button>`).join('');
  $('tl').textContent=g.price==null?`السعر المطلوب (${CUR[cur][1]})`:`نبّهني إذا وصل السعر (${CUR[cur][1]}) لهذا الحد أو أقل`;
- const f=CUR[cur][0];$('target').value=T[id]!=null?+(T[id]*f).toFixed(2):g.price==null?'':Math.max(1,Math.floor((g.low??g.price*.8)*f));$('drop').hidden=!has(g);$('dlg').showModal()}
+ const f=CUR[cur][0];$('target').value=T[id]!=null?+(T[id]*f).toFixed(2):g.price==null?'':Math.max(1,Math.floor((g.low??g.price*.8)*f));$('drop').hidden=!has(g);$('dlg').showModal();scan()}
 const commit=()=>{const g=game(open);if(has(g)&&!G.includes(g)){X[g.id]=g;G.push(g)}save();keep();sync();$('dlg').close();fresh=open;draw();fresh=null;toast(has(g)?`تمت متابعة ${g.name}`:`تم إلغاء متابعة ${g.name}`)};
 // phone notifications: the alert service (push/worker.js) keeps this device's targets and sends them
 const PUSH='https://deal-hunter.mhijjawi06.workers.dev';
