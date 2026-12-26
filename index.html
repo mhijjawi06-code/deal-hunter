@@ -182,7 +182,7 @@ function show(id){const g=game(id);open=id;$('dt').textContent=g.name;$('dcov').
  const f=CUR[cur][0];$('target').value=T[id]!=null?+(T[id]*f).toFixed(2):g.price==null?'':Math.max(1,Math.floor((g.low??g.price*.8)*f));$('drop').hidden=!has(g);$('dlg').showModal()}
 const commit=()=>{const g=game(open);if(has(g)&&!G.includes(g)){X[g.id]=g;G.push(g)}save();keep();sync();$('dlg').close();fresh=open;draw();fresh=null;toast(has(g)?`تمت متابعة ${g.name}`:`تم إلغاء متابعة ${g.name}`)};
 // phone notifications: the alert service (push/worker.js) keeps this device's targets and sends them
-const PUSH='';
+const PUSH='https://deal-hunter.mhijjawi06.workers.dev';
 const can=!!PUSH&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 // on iPhone they exist only once the app is on the home screen
 const iphone=!!PUSH&&!can&&/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0&&!matchMedia('(display-mode:standalone)').matches;
