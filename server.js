@@ -11,6 +11,7 @@ const APPS=[1245620,1174180,1091500,292030,1593500,990080,413150,1145360,367520,
  4435490,3606480,2933620,2519060,3595230,1985820,1985810,2000950,476600,311210,292730,209160,202970,42700,10090,7940,10180,42680,393080,2630,2620,
  1517290,1238810,1238840,1238860,1238820,3035570,582160,368500,289650,911400,311560,242050,3751950,33230,48190];
 const NO_LOW=new Set(['292030']); // recorded low belongs to an earlier edition
+const HIDE=/^game\s?billet$/i; // stores never offered as the cheapest
 const get=async p=>{const r=await fetch(API+p,{headers:{'User-Agent':UA},signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error(`${r.status} ${p}`);return r.json()};
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),chunks=(a,n)=>a.length?[a.slice(0,n),...chunks(a.slice(n),n)]:[];
 const read=()=>{try{return JSON.parse(fs.readFileSync(FILE,'utf8'))}catch{return{games:[]}}};
@@ -25,7 +26,7 @@ async function update(){
  for(const d of list){
   const id=d.steamAppID,i=info[d.gameID],price=+d.salePrice,base=+d.normalPrice;
   if(seen.has(id)||!i||!(price>=0)||!(base>0))continue;seen.add(id);
-  const best=i.deals.reduce((a,b)=>+b.price<+a.price?b:a),hist=old[id]?.hist||[];
+  const offers=i.deals.filter(x=>!HIDE.test(stores[x.storeID]||'')),best=offers.length?offers.reduce((a,b)=>+b.price<+a.price?b:a):{price},hist=old[id]?.hist||[];
   if(hist.at(-1)?.p!==price)hist.push({t:at,p:price});
   games.push({id,name:d.title.replace(/\s+/g,' ').trim(),base,price,deal:d.dealID,at,
    // a low from before the release date may belong to another edition
@@ -33,7 +34,7 @@ async function update(){
    best:+best.price<price?{store:stores[best.storeID]||'متجر آخر',price:+best.price,deal:best.dealID}:null,hist:hist.slice(-200)});
  }
  // a game missing from this reply keeps its last price and its older time
- for(const id in old)if(!seen.has(id)&&APPS.includes(+id))games.push(old[id]);
+ for(const id in old)if(!seen.has(id)&&APPS.includes(+id)){if(HIDE.test(old[id].best?.store||''))old[id].best=null;games.push(old[id])}
  games.sort((a,b)=>APPS.indexOf(+a.id)-APPS.indexOf(+b.id));
  fs.writeFileSync(FILE+'.tmp',JSON.stringify({at,games},null,1));fs.renameSync(FILE+'.tmp',FILE);
  console.log(at,games.length,'games updated');
