@@ -1,0 +1,2033 @@
+{
+ "at": "2026-12-26T08:03:14.169Z",
+ "games": [
+  {
+   "id": "1245620",
+   "name": "ELDEN RING",
+   "base": 59.99,
+   "price": 38.99,
+   "deal": "NUAl9SOFl4KOLt0Y1XBLssw04hFw93tIbj19hMZfV94%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 29.95,
+   "best": {
+    "store": "GameBillet",
+    "price": 31.93,
+    "deal": "0yH%2B27fnkwwPMEtLKiv52IGhamBesRW%2F9Ictx3%2B%2B2t0%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 38.99
+    }
+   ]
+  },
+  {
+   "id": "1174180",
+   "name": "Red Dead Redemption 2",
+   "base": 59.99,
+   "price": 14.99,
+   "deal": "cQN5SQRQu7X7qpiZ6H%2Fp4aRdfn6cj3A9vp%2BdJmvABjk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 11.96,
+   "best": {
+    "store": "GameBillet",
+    "price": 13.01,
+    "deal": "HSOeP5tBDY0pqLD5iNdyKrR0pjko1oLC3oihJ%2FaJ438%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "1091500",
+   "name": "Cyberpunk 2077",
+   "base": 59.99,
+   "price": 17.99,
+   "deal": "ezTZN4WxuyjkES3Kd8g8u6%2BmOKCOxPZacQz798UprZk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 17.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 17.99
+    }
+   ]
+  },
+  {
+   "id": "292030",
+   "name": "The Witcher 3: Wild Hunt Remastered",
+   "base": 49.99,
+   "price": 19.99,
+   "deal": "euqnWBWrNuYJRZcmBvRsrfFRGIoPWUgNODLCgSA%2BDTY%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": null,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 19.99
+    }
+   ]
+  },
+  {
+   "id": "1593500",
+   "name": "God of War",
+   "base": 49.99,
+   "price": 19.99,
+   "deal": "oK%2FniatkLY3wX6ZduiE4v4izT3LSOrNC3MrV4JpARoQ%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 16.36,
+   "best": {
+    "store": "GameBillet",
+    "price": 16.36,
+    "deal": "kiLE5auxOZ53s3mmMdISiPj9eT%2FE8NpXOLPd3FsBXMU%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 19.99
+    }
+   ]
+  },
+  {
+   "id": "990080",
+   "name": "Hogwarts Legacy",
+   "base": 59.99,
+   "price": 5.99,
+   "deal": "ItzaKCtDAPDq8RCrn48ObsYBlbZFBaoCNeZ9gTSPvrY%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 4.76,
+   "best": {
+    "store": "GameBillet",
+    "price": 4.88,
+    "deal": "gp5D%2B6fuDZv3%2BuTyGi0DtMIwlNiMlcsK519E%2Bpa7DEA%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 5.99
+    }
+   ]
+  },
+  {
+   "id": "413150",
+   "name": "Stardew Valley",
+   "base": 14.99,
+   "price": 8.99,
+   "deal": "nnV4CAy%2FSNFdauueGk5i77t%2B8%2F1DlMAY567iPs2l654%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 5.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 8.99
+    }
+   ]
+  },
+  {
+   "id": "1145360",
+   "name": "Hades",
+   "base": 24.99,
+   "price": 6.24,
+   "deal": "%2FRRvRbW4trH2Me4HcfUIFk5pCGamwlMuyid9ZTDJ4do%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 6.24,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 6.24
+    }
+   ]
+  },
+  {
+   "id": "367520",
+   "name": "Hollow Knight",
+   "base": 14.99,
+   "price": 7.49,
+   "deal": "vRCyW8w2S7AAIvh9AQSx1Bt42vssGATYRyZIiaIVQ5o%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 2.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 7.49
+    }
+   ]
+  },
+  {
+   "id": "1086940",
+   "name": "Baldur's Gate 3",
+   "base": 59.99,
+   "price": 38.99,
+   "deal": "fhCVJrHAZMavLVhZUO%2F9lmnBju1KGSEwuceGgK7ByXs%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 38.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 38.99
+    }
+   ]
+  },
+  {
+   "id": "1817070",
+   "name": "Marvels Spider-Man Remastered",
+   "base": 59.99,
+   "price": 23.99,
+   "deal": "LkHt2eF2KpKyko3bbE3A0LL4lfhKZDIZj4Ql7O1sSrw%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 19.64,
+   "best": {
+    "store": "GameBillet",
+    "price": 19.64,
+    "deal": "SuGO4Rk7otRc1rFCMI5GX9ygvqMKWTTdwW0FCfDzWGY%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 23.99
+    }
+   ]
+  },
+  {
+   "id": "814380",
+   "name": "Sekiro: Shadows Die Twice - GOTY Edition",
+   "base": 59.99,
+   "price": 29.99,
+   "deal": "Hry4PjzwGVs%2FN4gV6%2FWbQ0CJAgWSzZ%2BhpFCb2APxQoA%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 29.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 29.99
+    }
+   ]
+  },
+  {
+   "id": "582010",
+   "name": "MONSTER HUNTER: WORLD",
+   "base": 29.99,
+   "price": 7.79,
+   "deal": "9rEAnGTWcaZR0cqXYYp7FQhT3Mx84frZYQg6ENa5%2Fi0%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 6.36,
+   "best": {
+    "store": "GameBillet",
+    "price": 6.36,
+    "deal": "5PJA9UuI97N%2FTfpN2AKXgyhge1vgspfq83ECKvVK0DM%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 7.79
+    }
+   ]
+  },
+  {
+   "id": "105600",
+   "name": "Terraria",
+   "base": 9.99,
+   "price": 4.99,
+   "deal": "%2B7y%2FjZTRXxyTajQx%2FtvBN1%2BoisI6Iv5D7TL9ma6o7lU%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 1.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:24:34.143Z",
+     "p": 4.99
+    }
+   ]
+  },
+  {
+   "id": "3405690",
+   "name": "EA SPORTS FC 26",
+   "base": 69.99,
+   "price": 69.99,
+   "deal": "8AnsYgF8cvZqbOf%2BJWL0JnhW2UKPvngbDVkBtzltq5o%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 13.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 69.99
+    }
+   ]
+  },
+  {
+   "id": "3240220",
+   "name": "Grand Theft Auto V Enhanced",
+   "base": 29.99,
+   "price": 14.99,
+   "deal": "QJTZ8BroGigX4%2BcfWbtj2axWOSmzZlWOrSkvvXn%2FR1c%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 12,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 13.05,
+    "deal": "Ug9lX00BYejHM3ZjuMjVtB34Qc%2BL0Mv2X1DfLx7jUUQ%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "2358720",
+   "name": "Black Myth: Wukong",
+   "base": 59.99,
+   "price": 41.99,
+   "deal": "BPftCZ8%2FuIS57MZeefFxPn%2BTFI6e6dlk1e0Z4Ul38Wo%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 41.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 41.99
+    }
+   ]
+  },
+  {
+   "id": "2322010",
+   "name": "God of War Ragnarok",
+   "base": 59.99,
+   "price": 35.99,
+   "deal": "vB2%2Ftst71ysTB22J6nP7ooJFkEj64hd5U%2FAHRquU1IA%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 29.47,
+   "best": {
+    "store": "GameBillet",
+    "price": 29.47,
+    "deal": "m0pVRpm3vhvfax09zsKbSAjpDRTXpWZCbEn%2B5s9LqsE%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 35.99
+    }
+   ]
+  },
+  {
+   "id": "2651280",
+   "name": "Marvels Spider-Man 2",
+   "base": 59.99,
+   "price": 40.19,
+   "deal": "AKuchwnOdsleksNGzROLzd00HEJwMJJAa67Kx0RRRdk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 32.92,
+   "best": {
+    "store": "GameBillet",
+    "price": 32.92,
+    "deal": "dhIYPfEPEWv9f1MkK3Uao7hUteZXoLHfD7wugZpCYJg%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 40.19
+    }
+   ]
+  },
+  {
+   "id": "1888930",
+   "name": "The Last of Us Part I",
+   "base": 59.99,
+   "price": 29.99,
+   "deal": "9%2Bt0WHYwAybAn07%2BhtwITvp4Nl%2BoY3dVYKX31ILIv3A%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 22.94,
+   "best": {
+    "store": "GameBillet",
+    "price": 24.56,
+    "deal": "3C6yGDbxhStnxW4pZqJuMT4k4Zgq9N1QbuExvd9oKT4%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 29.99
+    }
+   ]
+  },
+  {
+   "id": "2531310",
+   "name": "The Last of Us Part II Remastered",
+   "base": 49.99,
+   "price": 33.49,
+   "deal": "NYPnY4%2FjoPZ%2BalFfMTlZ7NsFQyaaS%2BSmtfBYBG3RU1o%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 27.42,
+   "best": {
+    "store": "GameBillet",
+    "price": 27.42,
+    "deal": "olF3xxyAuYQRZnRQm45DCE%2F3IoheBH3FiSWUhtD7eBA%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 33.49
+    }
+   ]
+  },
+  {
+   "id": "2215430",
+   "name": "Ghost of Tsushima DIRECTORS CUT",
+   "base": 59.99,
+   "price": 29.99,
+   "deal": "XwivEZSntfkwnN7EMcwljSmQX2L8zV%2BZVMGuQKVKPJI%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 24.56,
+   "best": {
+    "store": "GameBillet",
+    "price": 24.56,
+    "deal": "4GdxkrhL7gLnWFiz4bQiuzixx1n294fGWp6bGTBv%2BVQ%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 29.99
+    }
+   ]
+  },
+  {
+   "id": "1151640",
+   "name": "Horizon Zero Dawn Complete Edition",
+   "base": 49.99,
+   "price": 24.99,
+   "deal": "A4YjaWvXaS8orGZpq%2B%2FumAwjbU6yobwQRrvdK%2BC3U30%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 12.49,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 24.99
+    }
+   ]
+  },
+  {
+   "id": "2420110",
+   "name": "Horizon Forbidden West Complete Edition",
+   "base": 59.99,
+   "price": 29.99,
+   "deal": "oIazG701sezKreVWe53HqBT8VdPjuVfr9C88hRTC9%2BA%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 24.56,
+   "best": {
+    "store": "GameBillet",
+    "price": 24.56,
+    "deal": "MZ6GkMB1bnTy%2FMGfvDzRxMAyg7%2BNz3XCHMIspJawro0%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 29.99
+    }
+   ]
+  },
+  {
+   "id": "1551360",
+   "name": "Forza Horizon 5",
+   "base": 59.99,
+   "price": 23.99,
+   "deal": "VB7MbqaKk%2FPfkXuonBBMwm4d3FhzwIB1B2Ifto9tRi8%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 23.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 23.99
+    }
+   ]
+  },
+  {
+   "id": "2246340",
+   "name": "Monster Hunter Wilds",
+   "base": 39.99,
+   "price": 29.99,
+   "deal": "6E6T%2F2UBoBS7Ij1QMhevgobTVcgxpC0ocEOYg9QxWoA%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 16.79,
+   "best": {
+    "store": "GameBillet",
+    "price": 26.95,
+    "deal": "Cn7SvF4iYbAyT4AptRUPDOA6k1n9SRc1lrrFeFsbfUM%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 29.99
+    }
+   ]
+  },
+  {
+   "id": "1364780",
+   "name": "Street Fighter 6",
+   "base": 39.99,
+   "price": 19.99,
+   "deal": "QRWcX7MsCMRye5D9OmhDGWK7dbnfRhqg7aVU3keCxW0%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 13.6,
+   "best": {
+    "store": "GameBillet",
+    "price": 16.36,
+    "deal": "RGm4huibFLWLRyREXhttQhn79P6Z2Xd1J1fneF9lzlI%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 19.99
+    }
+   ]
+  },
+  {
+   "id": "1778820",
+   "name": "TEKKEN 8",
+   "base": 39.99,
+   "price": 23.99,
+   "deal": "rksCYtAOPGU9vApXBJnspXTkE2bso%2FoUu9Ya%2FkFWZ60%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 21.55,
+   "best": {
+    "store": "GameBillet",
+    "price": 21.55,
+    "deal": "fKzd0AZXZc5Q9sGdXX2pCUXzf023scoEwVAtlCMplNk%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 23.99
+    }
+   ]
+  },
+  {
+   "id": "1850570",
+   "name": "DEATH STRANDING Directors Cut",
+   "base": 39.99,
+   "price": 9.99,
+   "deal": "O0ErTbiaRJYuBKAM0RVVfB6eMqbYruxUiJ0jywQtQJk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 7.56,
+   "best": {
+    "store": "GameBillet",
+    "price": 7.56,
+    "deal": "mfKuyxi8VWBCg%2BTPNklgttajaeTgnFvjLOWwBteFYVY%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 9.99
+    }
+   ]
+  },
+  {
+   "id": "553850",
+   "name": "HELLDIVERS 2",
+   "base": 39.99,
+   "price": 29.99,
+   "deal": "dYujzjiYN%2BsAHYD3P0ARufWBSXnxKHpXY6eSVgUsJDM%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 24.55,
+   "best": {
+    "store": "GameBillet",
+    "price": 24.55,
+    "deal": "m%2FqQjo0uKy1J43MzqV%2B3wHWO4xOCNp9UMfo%2BfATGaNY%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 29.99
+    }
+   ]
+  },
+  {
+   "id": "1623730",
+   "name": "Palworld",
+   "base": 29.99,
+   "price": 20.99,
+   "deal": "S%2FkqUwkJLEuSSO1UYuDdRnNqynKsJK2X00%2FHfWw8yi0%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": null,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 20.99
+    }
+   ]
+  },
+  {
+   "id": "1966720",
+   "name": "Lethal Company",
+   "base": 9.99,
+   "price": 9.99,
+   "deal": "XE5uc5VoMC0Id1eZhr1NFcrtQCV3cmwN3isDryoI0zE%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 6.49,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 9.99
+    }
+   ]
+  },
+  {
+   "id": "739630",
+   "name": "Phasmophobia",
+   "base": 19.99,
+   "price": 13.99,
+   "deal": "wZmK8rg9EY9pJfUodG%2BX401wUVxaodW2Kw%2BUL1hDVUY%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 10.49,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 13.99
+    }
+   ]
+  },
+  {
+   "id": "892970",
+   "name": "Valheim",
+   "base": 29.99,
+   "price": 23.99,
+   "deal": "9uqzfXS5rQGYveIovOO%2FmoSNvw2tyvA3bUnrPC5f7MU%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": null,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 20.87,
+    "deal": "xgJ9B1lZ%2F1eUhMIROAV1EUMR8Kgq9fekhcln%2F9ExZE4%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 23.99
+    }
+   ]
+  },
+  {
+   "id": "252490",
+   "name": "Rust",
+   "base": 39.99,
+   "price": 19.99,
+   "deal": "Kklr2GhDkx9fMfr4mxFkq%2FUKr8SKgML8Jv%2FWqe%2FuWdg%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 8.74,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 19.99
+    }
+   ]
+  },
+  {
+   "id": "264710",
+   "name": "Subnautica",
+   "base": 29.99,
+   "price": 7.49,
+   "deal": "vtFPULO5fMTievNSWlTv5UwIr%2BUX4vKKEMUuxFCG1s8%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 7.39,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 7.49
+    }
+   ]
+  },
+  {
+   "id": "275850",
+   "name": "No Man's Sky",
+   "base": 59.99,
+   "price": 23.99,
+   "deal": "ji9JZ06Ge%2BhBJuM%2FvUfSiZQmsJtyZq2m5cwn5zVhRG8%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 15.49,
+   "best": {
+    "store": "GameBillet",
+    "price": 18.79,
+    "deal": "8hVKUhvDsSTG6BCgm%2FQNT%2BK%2FN7RGBbP3y7DFY%2FRdYcU%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 23.99
+    }
+   ]
+  },
+  {
+   "id": "620",
+   "name": "Portal 2",
+   "base": 9.99,
+   "price": 1.99,
+   "deal": "rwQ2JCEr5NOySyBsAj6fyPuZg4qMlh9w67U%2BmM6b2VE%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 0.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 1.99
+    }
+   ]
+  },
+  {
+   "id": "550",
+   "name": "Left 4 Dead 2",
+   "base": 9.99,
+   "price": 1.99,
+   "deal": "hz73JxyUB2xNG3rNqBY7V2XKj9UTE2dWUIZAfmTdvMk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 0.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 1.99
+    }
+   ]
+  },
+  {
+   "id": "268910",
+   "name": "Cuphead",
+   "base": 19.99,
+   "price": 13.99,
+   "deal": "k3XVsUDPb5aHYXzrZMzRBBAJ3Vc3S8ZYiDXqyV9tBmw%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 6.15,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 13.99
+    }
+   ]
+  },
+  {
+   "id": "504230",
+   "name": "Celeste",
+   "base": 19.99,
+   "price": 4.99,
+   "deal": "dPa6mWDMGSef4%2FAdNuQBsxOHDUbNZ3ttlethrFug6DQ%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 1.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 4.99
+    }
+   ]
+  },
+  {
+   "id": "588650",
+   "name": "Dead Cells",
+   "base": 24.99,
+   "price": 12.49,
+   "deal": "R64LgsroL5VKVgewQxL%2BhcSIuo6evoLa8NYJXrt2ndw%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 9.26,
+   "best": {
+    "store": "GameBillet",
+    "price": 10.2,
+    "deal": "6n%2FiZVAxvy0%2FCNpxZqCSn1UNHSa8cgQbI%2FKNE5kwAcQ%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 12.49
+    }
+   ]
+  },
+  {
+   "id": "646570",
+   "name": "Slay the Spire",
+   "base": 24.99,
+   "price": 6.24,
+   "deal": "aT6le8%2F%2Bg0jydNvrXNLRHxRqZmjcK%2BSKlEr44DBfRws%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 2.49,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 6.24
+    }
+   ]
+  },
+  {
+   "id": "2379780",
+   "name": "Balatro",
+   "base": 14.99,
+   "price": 11.99,
+   "deal": "RCIUTQLOwqi16XvgsDJaPNK2qFzDJKSY6repEX%2BNLTk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 9.79,
+   "best": {
+    "store": "GameBillet",
+    "price": 9.79,
+    "deal": "w54v0qLIaVKxmxvw5OWpzaTa8LWV%2BtkzEfOfZoUwMf8%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 11.99
+    }
+   ]
+  },
+  {
+   "id": "1426210",
+   "name": "It Takes Two",
+   "base": 39.99,
+   "price": 7.99,
+   "deal": "yK9aqIEJjipAe5hoxP4skEqH3Sp98rdVBdGO7TlkTm4%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 7.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 7.99
+    }
+   ]
+  },
+  {
+   "id": "2001120",
+   "name": "Split Fiction",
+   "base": 49.99,
+   "price": 29.99,
+   "deal": "xePMEIKqqxqdEJ6tPeiGLQpnfkGeUfrjA5GMLkVW1O4%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 29.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 29.99
+    }
+   ]
+  },
+  {
+   "id": "1030300",
+   "name": "Hollow Knight: Silksong",
+   "base": 19.99,
+   "price": 14.99,
+   "deal": "Olae4m2LeccgcOv02vUbGxnba1q6Md509R6CDonwrFY%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 14.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "1903340",
+   "name": "Clair Obscur: Expedition 33",
+   "base": 49.99,
+   "price": 34.99,
+   "deal": "F%2F38xmumeYMs9bo2%2B2SXb0zzP1QXPbASvOMKoSXhCrE%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 30.79,
+   "best": {
+    "store": "GameBillet",
+    "price": 32.75,
+    "deal": "aJyV%2FK%2FGb6VWCYvwbjsk%2Fx4Y8ix5G99fyqnpiBJmo4c%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 34.99
+    }
+   ]
+  },
+  {
+   "id": "1172380",
+   "name": "STAR WARS Jedi: Fallen Order",
+   "base": 39.99,
+   "price": 7.99,
+   "deal": "DK%2FoOkEGPL9Ze9EcZB%2FExtAP69L66KXLBNIYQq7pP6I%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 3.19,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 7.99
+    }
+   ]
+  },
+  {
+   "id": "1774580",
+   "name": "STAR WARS Jedi: Survivor",
+   "base": 69.99,
+   "price": 10.49,
+   "deal": "O5s0oATW5f%2FZGGleXBzudS58aR%2BKkXyVDC5kRQgfwo4%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 6.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 10.49
+    }
+   ]
+  },
+  {
+   "id": "374320",
+   "name": "Dark Souls III",
+   "base": 59.99,
+   "price": 59.99,
+   "deal": "bztfVUDa13ZPRLodHvqDyuA8HOD80pyUkPEPIB%2F9IQk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 8.99,
+   "best": {
+    "store": "GameBillet",
+    "price": 34.99,
+    "deal": "91my7hI%2FaXhLB%2BegAgWSnARkp0raYaTxu1XWR7q84%2B0%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 59.99
+    }
+   ]
+  },
+  {
+   "id": "1888160",
+   "name": "ARMORED CORE VI FIRES OF RUBICON",
+   "base": 59.99,
+   "price": 29.99,
+   "deal": "jqiZ2nZAULq7hgqDkTawJiF1uII%2Fe0LRFz0prD6fceQ%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 24.56,
+   "best": {
+    "store": "GameBillet",
+    "price": 24.56,
+    "deal": "YX%2B%2BB3NR2AL73hqoliS864pVnOI60%2Fd8RUpB9yZxswU%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 29.99
+    }
+   ]
+  },
+  {
+   "id": "2054970",
+   "name": "Dragons Dogma 2",
+   "base": 39.99,
+   "price": 29.99,
+   "deal": "vVgX1cU5n%2BbXdkohfZe%2FoUscy0NxAwpAwr6ZMS9Rgo8%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 14.28,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 25.19,
+    "deal": "6zAgl%2B032Op%2BDaa8Wl%2Bbiq9hUs%2BQ7iKXc8L%2BvXx%2B1WY%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 29.99
+    }
+   ]
+  },
+  {
+   "id": "2124490",
+   "name": "Silent Hill 2",
+   "base": 69.99,
+   "price": 19.59,
+   "deal": "T9mdBH1nxKaK3zs76JwaZIey%2BrRIlXBJ18PeHUMGCaE%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 16.09,
+   "best": {
+    "store": "Fanatical",
+    "price": 16.09,
+    "deal": "zfeA2%2FoiYiQ83FeJ6hsCprlR9ql4yOUR5vlRzQ7oggE%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 19.59
+    }
+   ]
+  },
+  {
+   "id": "883710",
+   "name": "Resident Evil 2",
+   "base": 39.99,
+   "price": 7.99,
+   "deal": "wfO%2F2i0XG%2FAvVi9EAI2k%2FBVnHsZMNGA%2FvrDGUw%2BZz7g%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 1.74,
+   "best": {
+    "store": "GOG",
+    "price": 4.99,
+    "deal": "tNGKD6YiewphrHMEpvtx53di8SFtttBo9%2Bri4nxZ83s%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 7.99
+    }
+   ]
+  },
+  {
+   "id": "1196590",
+   "name": "Resident Evil Village",
+   "base": 39.99,
+   "price": 9.99,
+   "deal": "0r0Xo9MBRmkDW4Mmi40vBo%2FDT20Q8HVoMMA15gwyAw4%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 7.91,
+   "best": {
+    "store": "GameBillet",
+    "price": 8.16,
+    "deal": "f8iikkId3%2Bta1Gt%2FVIuSxYCMkHMK0sEGYYEu1bODYQs%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 9.99
+    }
+   ]
+  },
+  {
+   "id": "601150",
+   "name": "Devil May Cry 5",
+   "base": 29.99,
+   "price": 7.49,
+   "deal": "PgrYexhEoOzeJhDvFc3RrKxLvKUs2N2AS0cyQUxkSss%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 4.49,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 7.49
+    }
+   ]
+  },
+  {
+   "id": "524220",
+   "name": "NieR: Automata",
+   "base": 39.99,
+   "price": 15.99,
+   "deal": "dD3kQG%2F9jluCR1aPUGlwOZv7SjF3IlaYmqQa237OeGc%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 13.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 15.99
+    }
+   ]
+  },
+  {
+   "id": "1687950",
+   "name": "Persona 5 Royal",
+   "base": 59.99,
+   "price": 17.99,
+   "deal": "GU418B6WsDwRvIPiffA%2BQLq%2BoIKttwAodAF0ooBRdmw%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 10.76,
+   "best": {
+    "store": "GameBillet",
+    "price": 15.62,
+    "deal": "umKtFpcd%2BCEVAwmG7uybgULndFuKkbhBX9YY%2FGJBWFM%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 17.99
+    }
+   ]
+  },
+  {
+   "id": "2161700",
+   "name": "Persona 3 Reload",
+   "base": 59.99,
+   "price": 17.99,
+   "deal": "YRhW3wxqxRpNBEEyhJEbEextV5LMFOwuEeutN6Kv9ss%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 15.62,
+   "best": {
+    "store": "GameBillet",
+    "price": 15.62,
+    "deal": "iikzIR3usJtOsWatuJzOxngfw3GRa682TL8yU59xItU%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 17.99
+    }
+   ]
+  },
+  {
+   "id": "1462040",
+   "name": "FINAL FANTASY VII REMAKE INTERGRADE",
+   "base": 39.99,
+   "price": 7.19,
+   "deal": "pNOL829vk6CJPi8%2FsgkHo7WWKltzGGVwpaRs5cncewA%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 7.19,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 7.19
+    }
+   ]
+  },
+  {
+   "id": "2909400",
+   "name": "FINAL FANTASY VII REBIRTH",
+   "base": 49.99,
+   "price": 7.49,
+   "deal": "gJ60np9%2FzPD6n03wLQcUNEplVIDm%2B1%2B4ndLniZZ8PqQ%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 7.49,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 7.49
+    }
+   ]
+  },
+  {
+   "id": "489830",
+   "name": "The Elder Scrolls V: Skyrim Special Edition",
+   "base": 39.99,
+   "price": 7.99,
+   "deal": "eFgvdTEs%2FBpSwSI0gdUw60kqw5i5cSIEV4DJuJaDN%2BU%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 3.99,
+   "best": {
+    "store": "Fanatical",
+    "price": 7.19,
+    "deal": "%2B8jF6GxyW0C3tJY00dwTPgAcCrDTB3OLk08g3m1IHOw%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 7.99
+    }
+   ]
+  },
+  {
+   "id": "377160",
+   "name": "Fallout 4",
+   "base": 19.99,
+   "price": 4.99,
+   "deal": "lQoiXUce6c7nsjQ%2FOco7DLKXDQsyfQsBrkxiOP43to8%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 4.15,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 4.15,
+    "deal": "VCTmw0%2Ba2EoGw329cevJPJTG4dvO3Td04%2B3PH3eT4HU%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 4.99
+    }
+   ]
+  },
+  {
+   "id": "1716740",
+   "name": "Starfield",
+   "base": 49.99,
+   "price": 24.99,
+   "deal": "R6E1oaXdIPdEbv3Ee%2BmANX%2B9N88KVs5usHP8D7NgNvk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 20.75,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 20.75,
+    "deal": "ZlbrhOZ2lvRpiEPAlmroMk5MoWPd0zL7sASQpk39aJ4%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 24.99
+    }
+   ]
+  },
+  {
+   "id": "255710",
+   "name": "Cities: Skylines",
+   "base": 29.99,
+   "price": 8.99,
+   "deal": "TfTep583ZMI472sk%2BOo9w%2F%2BpETwB7QmLkuMKV4WORMQ%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 2.84,
+   "best": {
+    "store": "GameBillet",
+    "price": 7.61,
+    "deal": "HlbTh2HJkVpzBvKYv%2FOmB19cmz0dM2SHZI5CvA5Wr7w%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 8.99
+    }
+   ]
+  },
+  {
+   "id": "294100",
+   "name": "RimWorld",
+   "base": 34.99,
+   "price": 27.99,
+   "deal": "GkSnZ3JNreBoSR%2F%2BxFCWk4W5IWZqi%2FM2EFSRwpbzsDA%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 24.14,
+   "best": {
+    "store": "Fanatical",
+    "price": 25.54,
+    "deal": "5SBlk9Ec8TN9Km7ORRcXf%2F33JpSUPmDjMX6a8d5gh7A%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 27.99
+    }
+   ]
+  },
+  {
+   "id": "427520",
+   "name": "Factorio",
+   "base": 35,
+   "price": 35,
+   "deal": "SgZ%2BVL2%2F98RUFnmImoR7yVDxkY%2FccHN8ZmqKSmqyrDY%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": null,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 35
+    }
+   ]
+  },
+  {
+   "id": "526870",
+   "name": "Satisfactory",
+   "base": 39.99,
+   "price": 27.99,
+   "deal": "Ybyv%2FkB0Jj0kEFZBjlh6NUEeWVQZP74ABMXXxZDKjsE%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": null,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 24.35,
+    "deal": "Rr38g52V7ep7bwR%2FQP1jJqs%2Fa0DitgDehIokTQoDBYY%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 27.99
+    }
+   ]
+  },
+  {
+   "id": "227300",
+   "name": "Euro Truck Simulator 2",
+   "base": 19.99,
+   "price": 4.99,
+   "deal": "TLpta9VHJ1Snwyv0sFEYrsDMKXgkO5kW1nMfeNJc7YQ%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 1.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 4.99
+    }
+   ]
+  },
+  {
+   "id": "1158310",
+   "name": "Crusader Kings III",
+   "base": 49.99,
+   "price": 14.99,
+   "deal": "halY5aZiQwkq4PkT2FRWJU5rcgMU0rGTz%2B9%2FcwVEGLU%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 12.71,
+   "best": {
+    "store": "GameBillet",
+    "price": 12.71,
+    "deal": "MgAQjpe88Kxjr9LHWv49g0lq%2B%2BX3XBS%2FPy4Kb5j%2Fcdc%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "289070",
+   "name": "Sid Meiers Civilization VI",
+   "base": 59.99,
+   "price": 5.99,
+   "deal": "5xRuVIgFiH0TW2PTPJPlTN4NYMjAt4bg3p1CvKMMJv8%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 2.29,
+   "best": {
+    "store": "GameBillet",
+    "price": 5.05,
+    "deal": "%2FcSarHtc28W00%2BabB0nYX%2FE%2FrJHBTa8OsaXqrAa9208%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 5.99
+    }
+   ]
+  },
+  {
+   "id": "1295660",
+   "name": "Sid Meiers Civilization VII",
+   "base": 69.99,
+   "price": 34.99,
+   "deal": "fUVCSqiCxcRNbMArLPmFU4ywIlZs%2FfA%2BMZ23Drrrxkc%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 28.31,
+   "best": {
+    "store": "GameBillet",
+    "price": 28.31,
+    "deal": "3H%2FTgcZFcyDZdl8CKf4hwuCAzMg5kjBTagY4tqVlBw4%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 34.99
+    }
+   ]
+  },
+  {
+   "id": "244210",
+   "name": "Assetto Corsa",
+   "base": 19.99,
+   "price": 4.99,
+   "deal": "NvZM8%2Bsv66YpDkQ9lP%2BDWrt20jECMV03tGNfNlRO1Jk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 1.8,
+   "best": {
+    "store": "GameBillet",
+    "price": 3.76,
+    "deal": "Gl%2B51QIl5JvwHeMqMzh%2ByUKPwb6dyWcPx2eZbWcSXaI%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 4.99
+    }
+   ]
+  },
+  {
+   "id": "284160",
+   "name": "BeamNG.drive",
+   "base": 24.99,
+   "price": 19.99,
+   "deal": "m2tISwUawPpMFXC7jY0ubOfcS6PUv%2FgSEMQs9UXa2Ng%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": null,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 19.99
+    }
+   ]
+  },
+  {
+   "id": "2208920",
+   "name": "Assassins Creed Valhalla",
+   "base": 59.99,
+   "price": 5.99,
+   "deal": "VmC21CEY6y42ZF6Go52Kr%2BvZIxX0hshCQbNBfrc1490%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 5.22,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 5.22,
+    "deal": "nTWKDSXI96kHeJh1%2BsRVULuOQAme0tJNqVd8jBqNBFc%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 5.99
+    }
+   ]
+  },
+  {
+   "id": "3159330",
+   "name": "Assassins Creed Shadows",
+   "base": 69.99,
+   "price": 27.99,
+   "deal": "Zq%2ByTZsdBjA3OVh9hYBXvmfd7Dvba1yKUMgUv9u2Zkk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 24.36,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 24.36,
+    "deal": "dik7pm2Ir6kmiVeUKeH4WCMSLJWy51vODfL93b3Xj4g%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 27.99
+    }
+   ]
+  },
+  {
+   "id": "812140",
+   "name": "Assassins Creed Odyssey",
+   "base": 59.99,
+   "price": 11.99,
+   "deal": "ELkqXEh9wV57QTgQ0yCCjEXFDTbrWV%2Fljw8aMEd1vqI%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 5.99,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 10.44,
+    "deal": "38%2F2EMxl1tZ3xtOcbeWDp%2Bds9DrJF6cfAKsP5zYqkKc%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:30:41.573Z",
+     "p": 11.99
+    }
+   ]
+  },
+  {
+   "id": "4435490",
+   "name": "Call of Duty: Modern Warfare 4",
+   "base": 69.99,
+   "price": 48.99,
+   "deal": "zqE9enmoNRV2MHKUxTS9ygbx3g8IqIoL9C6HzUhloYM%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 48.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 48.99
+    }
+   ]
+  },
+  {
+   "id": "3606480",
+   "name": "Call of Duty: Black Ops 7",
+   "base": 69.99,
+   "price": 34.99,
+   "deal": "%2BpDkvVmfr7ZMhaEhT0S11mYZqJLFpHk7lk%2BuAWZ47jE%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 34.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 34.99
+    }
+   ]
+  },
+  {
+   "id": "2933620",
+   "name": "Call of Duty: Black Ops 6",
+   "base": 69.99,
+   "price": 27.99,
+   "deal": "mL9c8Ezldd7uhWG2MmN2T1vmLzFvOronCA2tIK%2BlCaI%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 27.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 27.99
+    }
+   ]
+  },
+  {
+   "id": "2519060",
+   "name": "Call of Duty: Modern Warfare III",
+   "base": 69.99,
+   "price": 27.99,
+   "deal": "X1XYq0k04812gKhQGML3330XzR0W%2FSxDDbZEYTkQ9Cw%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 17.49,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 27.99
+    }
+   ]
+  },
+  {
+   "id": "3595230",
+   "name": "Call of Duty: Modern Warfare II",
+   "base": 69.99,
+   "price": 20.99,
+   "deal": "a0H9mxn8pVT%2BjItkMSkfqsuwkGlDbNu%2F1D61SjzC0i0%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 6.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 20.99
+    }
+   ]
+  },
+  {
+   "id": "1985820",
+   "name": "Call of Duty: Vanguard",
+   "base": 59.99,
+   "price": 19.79,
+   "deal": "tAD03MChRD4giKKxnqaQj4AZAJPcAL%2FevOugnA0%2FUVs%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 19.79,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 19.79
+    }
+   ]
+  },
+  {
+   "id": "1985810",
+   "name": "Call of Duty: Black Ops Cold War",
+   "base": 59.99,
+   "price": 14.99,
+   "deal": "29V6Gg1VgmdN33U4Olstu3sYpW6qDu6TnDXKCF8m1Cg%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 14.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "2000950",
+   "name": "Call of Duty: Modern Warfare",
+   "base": 59.99,
+   "price": 14.99,
+   "deal": "T4swb6uY5qZRBuvZ4VTpKubdbcOitSB2VBCUl6OAnAs%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 5.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "476600",
+   "name": "Call of Duty WWII",
+   "base": 59.99,
+   "price": 14.99,
+   "deal": "r3P0qXRzFdZlFQ8RqMOqsY%2FW8tmpw9YF11YAmILh3z8%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 14.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "311210",
+   "name": "Call of Duty: Black Ops III",
+   "base": 59.99,
+   "price": 14.99,
+   "deal": "EFoQTSN%2BwiRyD9Nm1rge22azyOBs0DIoV6dc21hZVPE%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 14.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "292730",
+   "name": "Call of Duty: Infinite Warfare",
+   "base": 59.99,
+   "price": 14.99,
+   "deal": "B3fVa%2BXYHhpRwthkXsNe8hA4FaIDwthc%2B%2B91j0Szbf8%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 14.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "209160",
+   "name": "Call of Duty: Ghosts",
+   "base": 39.99,
+   "price": 15.99,
+   "deal": "Y1FLKYHw%2ByTEPDlhtfhxoqWkRckKZ4h0Wnuwsov6J28%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 14.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 15.99
+    }
+   ]
+  },
+  {
+   "id": "202970",
+   "name": "Call of Duty: Black Ops II",
+   "base": 39.99,
+   "price": 19.99,
+   "deal": "XZ8rBsNvAnL189hQGl2q8rQbbFmhV1L%2BNNdu%2FIF9ssU%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 13.19,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 19.99
+    }
+   ]
+  },
+  {
+   "id": "42700",
+   "name": "Call of Duty: Black Ops",
+   "base": 39.99,
+   "price": 19.99,
+   "deal": "BAUTek6nS3H6PqyM4miWzmLpbZ6rkPEgk8Jue2Ji8IY%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 19.59,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 19.99
+    }
+   ]
+  },
+  {
+   "id": "10090",
+   "name": "Call of Duty: World at War",
+   "base": 19.99,
+   "price": 14.99,
+   "deal": "AM4H%2B7CBIyxufE1qLBJ2KysHkk7NJjefboRLC9s51%2FY%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 9.79,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "7940",
+   "name": "Call of Duty 4: Modern Warfare (2007)",
+   "base": 19.99,
+   "price": 9.99,
+   "deal": "3aFixUAYut4ZIofS%2FNkG6M7mb4I5zxHUvWoSoexWGHY%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 9.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 9.99
+    }
+   ]
+  },
+  {
+   "id": "10180",
+   "name": "Call of Duty: Modern Warfare 2 (2009)",
+   "base": 19.99,
+   "price": 14.99,
+   "deal": "hhNueqGanU0XuvjtF%2BAfwN3jagJZ%2F9UIYW6d6FQNKPA%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 2.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "42680",
+   "name": "Call of Duty: Modern Warfare 3 (2011)",
+   "base": 39.99,
+   "price": 19.99,
+   "deal": "ov28AVaqdQ%2BXHZ5qooYp7JQJdPuhHmFKMOqzY5yA%2F3Y%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 15.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 19.99
+    }
+   ]
+  },
+  {
+   "id": "393080",
+   "name": "Call of Duty: Modern Warfare Remastered (2017)",
+   "base": 39.99,
+   "price": 15.99,
+   "deal": "NAQPRvMJkiPNlk8ZtZdmMB23Nh2hOOCEZXPICpu97js%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 15.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 15.99
+    }
+   ]
+  },
+  {
+   "id": "2630",
+   "name": "Call of Duty 2",
+   "base": 19.99,
+   "price": 9.99,
+   "deal": "2hfZ4Hi0VdTwnuGEok04%2FOwZtNO4q7E0AHFqi%2FmCUZk%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 7.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 9.99
+    }
+   ]
+  },
+  {
+   "id": "2620",
+   "name": "Call of Duty (2003)",
+   "base": 19.99,
+   "price": 9.99,
+   "deal": "RAglTOn6SV6cuodS8yGi618HfaiyOsyXFR0OAZULG%2F4%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 9.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 9.99
+    }
+   ]
+  },
+  {
+   "id": "1517290",
+   "name": "Battlefield 2042",
+   "base": 59.99,
+   "price": 2.99,
+   "deal": "j%2FU246DXHntGdAHE%2Bs7L9vf3eG5hSlaKgdTMffprrdE%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 2.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 2.99
+    }
+   ]
+  },
+  {
+   "id": "1238810",
+   "name": "Battlefield V",
+   "base": 49.99,
+   "price": 2.49,
+   "deal": "O7Yl3vwvEd6Ol0inPOrUwMbigxJLR0xB%2BnoCjQcTCP8%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 2.49,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 2.49
+    }
+   ]
+  },
+  {
+   "id": "1238840",
+   "name": "Battlefield 1",
+   "base": 39.99,
+   "price": 1.99,
+   "deal": "ICV0L0NmwniVHpc4NjfQsDO5gRILOIkqPz05jfxFtCM%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 1.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 1.99
+    }
+   ]
+  },
+  {
+   "id": "1238860",
+   "name": "Battlefield 4",
+   "base": 39.99,
+   "price": 1.99,
+   "deal": "jorrBw%2B6tBsGXOvIN8XZmHUu3u3GwkMbrIugL3Qo4rE%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 1.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 1.99
+    }
+   ]
+  },
+  {
+   "id": "1238820",
+   "name": "Battlefield 3",
+   "base": 39.99,
+   "price": 1.99,
+   "deal": "FhBKK4XJ0dmqH9xN1YideiIrjTWPk6dXxgGVFlJzO7s%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 1.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 1.99
+    }
+   ]
+  },
+  {
+   "id": "3035570",
+   "name": "Assassins Creed Mirage",
+   "base": 49.99,
+   "price": 14.99,
+   "deal": "jd6pr9INh3LS7ifuY%2B0CLjKPY7%2F%2FioH56PXvQkE%2BXho%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 14.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 14.99
+    }
+   ]
+  },
+  {
+   "id": "582160",
+   "name": "Assassins Creed Origins",
+   "base": 59.99,
+   "price": 8.99,
+   "deal": "Xseq2XZs5sP%2BATR28J3Bpv2BPe%2BIWvMy3yCk03ABFgo%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 5,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 7.83,
+    "deal": "Nn7pHzUGDaSPAnOGG%2B41wlXcWe8EQxVc32FTTAlbZvU%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 8.99
+    }
+   ]
+  },
+  {
+   "id": "368500",
+   "name": "Assassins Creed Syndicate",
+   "base": 29.99,
+   "price": 7.49,
+   "deal": "z1ZzyZrJcmw2aPmwqOeRrjVlqkJNSmIGUz3m2NVdOeo%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 3.96,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 6.53,
+    "deal": "VLN8XRvGtwnM01Zmx0hExJ%2BVQFdXZV0AAusjUZrIAxg%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 7.49
+    }
+   ]
+  },
+  {
+   "id": "289650",
+   "name": "Assassin's Creed Unity",
+   "base": 29.99,
+   "price": 7.49,
+   "deal": "vgr1GJuMvxcpatv1PISau%2BYka6XumOxn2dZNd0w3R7w%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 0,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 6.53,
+    "deal": "PZl1FFbeVPGie5j7XZVVXay5Log39pSk5ZQaJwUmTBQ%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 7.49
+    }
+   ]
+  },
+  {
+   "id": "911400",
+   "name": "Assassin's Creed III Remastered",
+   "base": 39.99,
+   "price": 9.99,
+   "deal": "wcptCEufkB4Imb7WTUunQehNQpzVqYQrwGGoKLOg8og%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 7.04,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 8.7,
+    "deal": "G9S5wJh3%2F3Fd%2F1r4Afdb2nONrGJuJZoWZ%2FRf2oilKCI%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 9.99
+    }
+   ]
+  },
+  {
+   "id": "311560",
+   "name": "Assassins Creed Rogue",
+   "base": 19.99,
+   "price": 5.99,
+   "deal": "Q%2B6n5PPNPMA4vHxaR%2FOfdetLPM4fd%2BSwkWN2So4WEwg%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 0.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 5.99
+    }
+   ]
+  },
+  {
+   "id": "242050",
+   "name": "Assassin's Creed IV Black Flag",
+   "base": 39.99,
+   "price": 39.99,
+   "deal": "vEsHQc5l4Ds7hZGDjMvC4ZzHt74I5HdOQNKfmgJv7kQ%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 3.99,
+   "best": null,
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 39.99
+    }
+   ]
+  },
+  {
+   "id": "3751950",
+   "name": "Assassins Creed Black Flag Resynced",
+   "base": 59.99,
+   "price": 44.99,
+   "deal": "w4mtXWsHgrloAm5alQiIe895Zp3Rp7jOoYyOFAkYFTc%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 34.64,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 39.14,
+    "deal": "WfqzsSCxbxqmZgO94sm4lwz%2BimnLjYiWRWqNGRYGlDw%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 44.99
+    }
+   ]
+  },
+  {
+   "id": "33230",
+   "name": "Assassins Creed II",
+   "base": 19.99,
+   "price": 4.99,
+   "deal": "Kq9lPKKO%2F12z55H5%2FV5%2ByhuU47hJZc4D82j5yuenVvc%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 2.18,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 2.18,
+    "deal": "37ZgA96kSFEwy9ltILhscHXggVFQY5Qr4gktbTvu7MU%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 4.99
+    }
+   ]
+  },
+  {
+   "id": "48190",
+   "name": "Assassins Creed Brotherhood",
+   "base": 19.99,
+   "price": 4.99,
+   "deal": "8OxGemU1ZmtKVm%2B0v01siasmXChjJFKpZcGSKqwrB8A%3D",
+   "at": "2026-12-26T08:03:14.169Z",
+   "low": 3.87,
+   "best": {
+    "store": "GreenManGaming",
+    "price": 4.35,
+    "deal": "Zjf7skdy83YQ3enCGDOoRV9gplX2UODTrVZo40iuGdc%3D"
+   },
+   "hist": [
+    {
+     "t": "2026-12-24T15:35:17.096Z",
+     "p": 4.99
+    }
+   ]
+  }
+ ]
+}

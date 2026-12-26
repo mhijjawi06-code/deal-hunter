@@ -1,0 +1,5 @@
+__pycache__/
+blur_spots.py
+erase_covers.py
+unreviewed*
+*.tmp
