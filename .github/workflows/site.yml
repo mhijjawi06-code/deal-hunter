@@ -1,0 +1,39 @@
+# Updates the prices and puts the app online after each change.
+# The hourly schedule is added once the repository is public and Pages is on.
+name: site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  site:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Start from the prices that are online, to keep their history
+        run: |
+          if curl -fsSL -m 20 "${{ steps.pages.outputs.base_url }}/prices.json" -o live.json && node -e "if(!(JSON.parse(require('fs').readFileSync('live.json','utf8')).games.length>50))process.exit(1)"; then mv live.json prices.json; fi
+      - name: Update prices (old prices stay if this fails)
+        run: node server.js --once || true
+      - run: mkdir site && cp index.html app.webmanifest prices.json games.csv covers.json covers-*.jpg icon-*.png site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
