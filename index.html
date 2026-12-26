@@ -111,24 +111,37 @@ const RANK=new Map();
 // real covers come only from reviewed sheets (8 x 5, see pack_covers.py); every other game shows a title cover
 let SHEET={},ORIG=new Set; // ORIG: covers looked at one by one, shown straight from Steam
 fetch('originals.json').then(r=>r.json()).then(d=>{ORIG=new Set(d);draw()}).catch(()=>{});
+// WIDE: games with no logo or cover file whose wide picture was looked at (0 means header.jpg)
+let WIDE={};const wide=fetch('wide.json').then(r=>r.json()).then(d=>{WIDE=d}).catch(()=>{});
 const photo=g=>{const id=g.id,n=SHEET[id];if(Number.isInteger(n))return `<b style="background-image:url(covers-${n/40|0}.jpg);background-position:${n%8/7*100}% ${(n%40/8|0)/4*100}%"></b>`;
  if(ORIG.has(id))return `<img src="${CDN+id}/library_600x900.jpg" alt="" loading="lazy" onerror="this.remove()">`;
  const a=MADE.get(id);return a?`<img src="${a}" alt="">`:a===undefined?`<i data-art="${esc(id)}"></i>`:''};
 // every other game: its official logo on a wash of its own colours. The picture is shrunk to 3 x 4 dots first, so no figure can be seen.
-// MADE: id -> picture address, or null when there is no usable logo (the title cover stays)
-const CDN='https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/',MADE=new Map(['637650','292120','359870'].map(k=>[k,null])); // these logos have a drawn figure
+// MADE: id -> picture address, or null when Steam cannot be reached (the title cover stays)
+const CDN='https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/',MADE=new Map(),FIGURE=['637650','292120','359870','473460']; // FIGURE: logos with a drawn person
 const pull=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=u});
 const board=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';return x};
-async function make(g){
- const [logo,art]=await Promise.all([pull(CDN+g.id+'/logo.png'),pull(CDN+g.id+'/capsule_184x69.jpg').catch(()=>null)]);
+// the logo without its empty edges; fails when it is blank or one flat block
+async function crest(id){if(FIGURE.includes(id))throw 0;const logo=await pull(CDN+id+'/logo.png');
  const k=Math.min(1,400/logo.width,400/logo.height),w=Math.max(1,logo.width*k|0),h=Math.max(1,logo.height*k|0),l=board(w,h);l.drawImage(logo,0,0,w,h);
  const d=l.getImageData(0,0,w,h).data;let x0=w,x1=0,y0=h,y1=0,n=0,sum=0,sq=0;
  for(let i=0,p=0;i<d.length;i+=4,p++)if(d[i+3]>60){const x=p%w,y=p/w|0,v=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;n++;sum+=v;sq+=v*v}
- const bw=x1-x0+1,bh=y1-y0+1,mean=sum/n;if(n<250||bw<30||n>bw*bh*.97&&sq/n-mean*mean<60)throw 0; // empty or one flat block
+ const bw=x1-x0+1,bh=y1-y0+1,mean=sum/n;if(n<250||bw<30||n>bw*bh*.97&&sq/n-mean*mean<60)throw 0;
+ return{c:l.canvas,x0,y0,bw,bh,light:mean>95}}
+async function make(g){await wide;const W=WIDE[g.id];
+ const banner=W==null?null:await pull(CDN+g.id+'/'+(W||'header.jpg')).catch(()=>null);
+ const [logo,art]=banner?[null,banner]:await Promise.all([crest(g.id).catch(()=>null),pull(CDN+g.id+'/capsule_184x69.jpg').catch(()=>null)]);
+ if(!logo&&!art)throw 0;
  const o=board(360,540);o.fillStyle=cover(g)[0];o.fillRect(0,0,360,540);
- if(art){const m=board(24,32),t=board(3,4);m.drawImage(art,0,0,24,32);t.drawImage(m.canvas,0,0,3,4);o.drawImage(t.canvas,0.5,0.5,2,3,0,0,360,540)}
- o.fillStyle=mean>95?'#0006':'#ffffff8c';o.fillRect(0,0,360,540);
- const s=Math.min(302/bw,270/bh);o.drawImage(l.canvas,x0,y0,bw,bh,(360-bw*s)/2,(540-bh*s)/2,bw*s,bh*s);
+ if(art){const m=board(24,32),t=board(3,4);m.drawImage(art,0,0,24,32);t.drawImage(m.canvas,0,0,3,4);const v=t.getImageData(0,0,3,4).data.filter((_,i)=>i%4<3);
+  if(Math.max(...v)-Math.min(...v)>9)o.drawImage(t.canvas,0.5,0.5,2,3,0,0,360,540)}
+ o.fillStyle=!logo||logo.light?'#0006':'#ffffff8c';o.fillRect(0,0,360,540);
+ if(banner){const h=360*banner.height/banner.width;o.drawImage(banner,0,(540-h)/2,360,h)}
+ else if(logo){const {c,x0,y0,bw,bh}=logo,s=Math.min(302/bw,270/bh);o.drawImage(c,x0,y0,bw,bh,(360-bw*s)/2,(540-bh*s)/2,bw*s,bh*s)}
+ else{let z=46,L;const font=()=>o.font=`800 ${z}px Cairo,sans-serif`; // no logo: the name itself
+  for(;;z-=3){font();L=[''];for(const w of g.name.split(' ')){const t=(L.at(-1)+' '+w).trim();if(L.at(-1)&&o.measureText(t).width>300)L.push(w);else L[L.length-1]=t}
+   if(z<20||L.length<7&&L.every(t=>o.measureText(t).width<=310))break}
+  o.fillStyle='#fff';o.textAlign='center';o.textBaseline='middle';o.shadowColor='#0008';o.shadowBlur=12;L.forEach((t,i)=>o.fillText(t,180,270+(i-(L.length-1)/2)*z*1.25,330))}
  return URL.createObjectURL(await new Promise((ok,no)=>o.canvas.toBlob(b=>b?ok(b):no(),'image/jpeg',.88)))}
 const eye=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){eye.unobserve(e.target);const id=e.target.dataset.art,g=game(id);if(!g||MADE.has(id))continue;MADE.set(id,undefined);
  make(g).catch(()=>null).then(u=>{MADE.set(id,u);for(const i of document.querySelectorAll(`[data-art="${CSS.escape(id)}"]`))i.outerHTML=u?`<img class="in-art" src="${u}" alt="">`:''})}},{rootMargin:'300px'});
