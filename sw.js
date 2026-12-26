@@ -4,7 +4,7 @@ self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data.json(); } catch {}
-  e.waitUntil(self.registration.showNotification(d.title || 'صياد العروض', { body: d.body || 'وصلت لعبة إلى سعرك', icon: 'icon-192.png', tag: d.tag, dir: 'rtl', lang: 'ar', data: d.url || './' }));
+  e.waitUntil(self.registration.showNotification(d.title || 'صياد العروض', { body: d.body || 'وصلت لعبة إلى سعرك', icon: 'icon-192.png?v=2', tag: d.tag, dir: 'rtl', lang: 'ar', data: d.url || './' }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
