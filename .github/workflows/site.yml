@@ -1,9 +1,10 @@
-# Updates the prices and puts the app online after each change.
-# The hourly schedule is added once the repository is public and Pages is on.
+# Updates the prices and puts the app online, every hour and after each change.
 name: site
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
