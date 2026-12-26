@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#190b17"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="صياد العروض">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" type="image/png" href="icon-192.png?v=2">
-<meta name="claude:search" content="تطبيق عربي يتابع أسعار ألعاب ستيم. يختار اللاعب ألعابه ويحدد السعر الذي يناسبه، ويرى أي لعبة وصلت لسعره وأرخص متجر لها. Arabic Steam game price tracker, wishlist and deal alerts, on a dark plum page with real covers, a rotating top deal, a lowest-price shelf, budget filters and buy-or-wait advice. Search covers paid Steam games, most popular first, without VR or free games. Shows Steam prices in dollars or a chosen Gulf or Jordanian currency, with the time they were last updated.">
+<meta name="claude:search" content="تطبيق عربي يتابع أسعار ألعاب ستيم. يختار اللاعب ألعابه ويحدد السعر الذي يناسبه، ويرى أي لعبة وصلت لسعره. Arabic Steam game price tracker, wishlist and deal alerts, on a dark plum page with real covers, a rotating top deal, a lowest-price shelf, budget filters and buy-or-wait advice. Search covers paid Steam games, most popular first, without VR or free games. Shows Steam prices in dollars or a chosen Gulf or Jordanian currency, with the time they were last updated.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Lalezar&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#22111f;--deep:#190b17;--card:#331a2e;--line:#54324c;--ink:#fff6ee;--soft:#cdb3c4;--hot:#ff5c49;--sun:#ffd447;--dark:#22111f;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -160,7 +160,7 @@ if(!Object.hasOwn(CUR,cur))cur='USD';
 const usd=n=>cur==='USD'?`<bdi dir="ltr">$${Number(n).toFixed(2)}</bdi>`:`<bdi>${(n*CUR[cur][0]).toFixed(2)} ${CUR[cur][1].split(' ')[0]}</bdi>`,has=g=>g.id in T,game=id=>G.find(g=>g.id===id)||hits.find(g=>g.id===id);
 const link=d=>'https://www.cheapshark.com/redirect?dealID='+encodeURIComponent(decodeURIComponent(d));
 const when=t=>new Date(t).toLocaleString('ar-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
-const tip=g=>g.price==null?['السعر على ستيم','']:g.low!=null&&g.price<=g.low&&g.price<g.base?['بأقل سعر مسجّل، والوقت مناسب','good']:g.low!=null&&g.low<g.price*.8?[`أقل سعر سابق: ${usd(g.low)}`,'']:g.price<g.base?['عليها خصم الآن','']:['بسعرها الكامل',''];
+const tip=g=>g.price==null?['السعر على ستيم','']:g.low!=null&&g.price<=g.low&&g.price<g.base?['بأقل سعر مسجّل، والوقت مناسب','good']:g.low!=null&&g.low<g.price*.8?g.price<g.base?['عليها خصم الآن','']:['بسعرها الكامل','']:g.price<g.base?['عليها خصم الآن','']:['بسعرها الكامل',''];
 const cut=g=>Math.round(100-g.price/g.base*100);
 const pic=g=>{const [bg,art]=cover(g);return `<span class="pic"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${bg}" d="M0 0h120v150H0z"/>${art}</svg>${photo(g)}</span>`};
 const steps=()=>CUR[cur][0]>2?[20,40,75,100]:CUR[cur][0]<1?[3,7,15,20]:[5,10,20,30],budget=()=>{const i=+$('cap').value;return i?steps()[i-1]/CUR[cur][0]:0};
@@ -204,16 +204,16 @@ function draw(){
  if(cap||by)top5=[];else top5=G.filter(g=>g.price!=null&&g.price<g.base&&!X[g.id]).sort((a,b)=>a.price/a.base-b.price/b.base).filter((g,i,A)=>{const s=g=>words(g.name).slice(0,2).join('').replace(/\d+$/,'').slice(0,9);return A.findIndex(x=>s(x)===s(g))===i}).slice(0,5);hero();scan();
 }
 function show(id){const g=game(id);open=id;$('dt').textContent=g.name;$('dcov').innerHTML=pic(g);
- const R=g.price==null?[]:[['السعر الكامل',g.base],['ستيم الآن',g.price],...(g.best?[[esc(g.best.store),g.best.price]]:[]),...(g.low!=null?[['أقل سعر مسجّل في أي متجر',g.low]]:[])];
+ const R=g.price==null?[]:[['السعر الكامل',g.base],['ستيم الآن',g.price],...(g.low!=null?[['أقل سعر مسجّل في أي متجر',g.low]]:[])];
  $('cmp').innerHTML=R.map(([n,p])=>`<div><span>${n}</span><b>${usd(p)}</b><i style="width:${Math.max(2,Math.min(100,p/g.base*100))}%"></i></div>`).join('');
- $('buy').innerHTML=g.price==null?`<a href="https://store.steampowered.com/app/${encodeURIComponent(g.id)}" target="_blank" rel="noopener">السعر على ستيم</a>`:`<a href="${g.deal?link(g.deal):'https://store.steampowered.com/app/'+encodeURIComponent(g.id)}" target="_blank" rel="noopener">افتحها على ستيم</a>`+(g.best?`<a href="${link(g.best.deal)}" target="_blank" rel="noopener">الأرخص: ${esc(g.best.store)}</a>`:'');
+ $('buy').innerHTML=g.price==null?`<a href="https://store.steampowered.com/app/${encodeURIComponent(g.id)}" target="_blank" rel="noopener">السعر على ستيم</a>`:`<a href="${g.deal?link(g.deal):'https://store.steampowered.com/app/'+encodeURIComponent(g.id)}" target="_blank" rel="noopener">افتحها على ستيم</a>`;
  const off=g.base-g.price,lo=g.low;
- const V=g.price==null?null:lo!=null&&g.price<=lo&&off>0?['buy','وقت الشراء الآن',`هذا أقل سعر مسجّل، وتوفّر ${usd(off)}`]:lo!=null&&off>0&&g.price<=lo*1.25?['near','سعر ممتاز',`قريب من أقل سعر مسجّل، وتوفّر ${usd(off)}`]:lo!=null&&lo<g.price?['wait','الأفضل أن تنتظر',`وصل سعرها سابقًا إلى ${usd(lo)}`]:off>0?['near','عليها خصم',`توفّر ${usd(off)}`]:['wait','بسعرها الكامل','حدّد سعرك وراقبها'];
+ const V=g.price==null?null:lo!=null&&g.price<=lo&&off>0?['buy','وقت الشراء الآن',`هذا أقل سعر مسجّل، وتوفّر ${usd(off)}`]:lo!=null&&off>0&&g.price<=lo*1.25?['near','سعر ممتاز',`قريب من أقل سعر مسجّل، وتوفّر ${usd(off)}`]:lo!=null&&lo<g.price?['wait','الأفضل أن تنتظر',`وصل سعرها سابقًا إلى ${usd(lo)} في أحد المتاجر`]:off>0?['near','عليها خصم',`توفّر ${usd(off)}`]:['wait','بسعرها الكامل','حدّد سعرك وراقبها'];
  $('verdict').hidden=!V;if(V){$('verdict').className=V[0];$('verdict').innerHTML=`<b>${V[1]}</b>${V[2]}`}
- const Q=g.price==null?[]:[...(lo!=null&&lo>0?[['أقل سعر',lo]]:[]),['نصف السعر',g.base/2],['ربع السعر',g.base/4]];
+ const Q=g.price==null?[]:[['أقل 10%',g.price*.9],['أقل 25%',g.price*.75],['أقل 50%',g.price*.5]];
  $('quick').innerHTML=Q.map(([n,p])=>`<button type="button" data-set="${(p*CUR[cur][0]).toFixed(2)}">${n}: ${usd(p)}</button>`).join('');
  $('tl').textContent=g.price==null?`السعر المطلوب (${CUR[cur][1]})`:`نبّهني إذا وصل السعر (${CUR[cur][1]}) لهذا الحد أو أقل`;
- const f=CUR[cur][0];$('target').value=T[id]!=null?+(T[id]*f).toFixed(2):g.price==null?'':Math.max(1,Math.floor((g.low??g.price*.8)*f));$('drop').hidden=!has(g);$('dlg').showModal();scan()}
+ const f=CUR[cur][0];$('target').value=T[id]!=null?+(T[id]*f).toFixed(2):g.price==null?'':Math.max(1,Math.floor(g.price*.8*f));$('drop').hidden=!has(g);$('dlg').showModal();scan()}
 const commit=()=>{const g=game(open);if(has(g)&&!G.includes(g)){X[g.id]=g;G.push(g)}save();keep();sync();$('dlg').close();fresh=open;draw();fresh=null;toast(has(g)?`تمت متابعة ${g.name}`:`تم إلغاء متابعة ${g.name}`)};
 // phone notifications: the alert service (push/worker.js) keeps this device's targets and sends them
 const PUSH='https://deal-hunter.mhijjawi06.workers.dev';
@@ -247,9 +247,9 @@ const keep=()=>{try{localStorage.setItem('deal-hunter-extra',JSON.stringify(Obje
 const add=()=>{const ids=new Set(G.map(g=>g.id));for(const k in X)if(!ids.has(k))G.push(X[k])};
 // games.csv rows: id, price and full price in cents, name; most popular first
 let names;const loadAll=()=>names??=fetch('games.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
- ALL=t.trimEnd().split('\n').map((l,i)=>{const [id,p,b]=l.split(',',3),name=l.slice(id.length+p.length+b.length+3);RANK.set(id,i);return{id,name,price:p/100,base:b/100,deal:null,low:null,best:null,k:key(name)}});
+ ALL=t.trimEnd().split('\n').map((l,i)=>{const [id,p,b]=l.split(',',3),name=l.slice(id.length+p.length+b.length+3);RANK.set(id,i);return{id,name,price:p/100,base:b/100,deal:null,low:null,k:key(name)}});
  for(const g of ALL)if(X[g.id]&&!X[g.id].deal)Object.assign(X[g.id],{price:g.price,base:g.base})}).catch(()=>{names=undefined;ALL=null});
-async function ask(p){const r=await fetch(API+p);if(!r.ok)throw 0;for(const d of await r.json()){const id=d.steamAppID,g={id,name:d.title,base:+d.normalPrice,price:+d.salePrice,deal:d.dealID,low:null,best:null};
+async function ask(p){const r=await fetch(API+p);if(!r.ok)throw 0;for(const d of await r.json()){const id=d.steamAppID,g={id,name:d.title,base:+d.normalPrice,price:+d.salePrice,deal:d.dealID,low:null};
  if(!id||!(g.base>0))continue;const o=game(id);if(!G.includes(o))X[id]=g;else if(X[id])Object.assign(o,g)}add();keep()}
 $('q').oninput=()=>{clearTimeout(timer);most=40;const q=$('q').value.trim(),n=++run;state='';const en=english(q)[0];if(!en&&q.length>2)state='ar';else if(q.length>2){state='busy';timer=setTimeout(async()=>{let s='done';await loadAll();if(n!==run)return;draw();try{await ask('title='+encodeURIComponent(en))}catch{s='off'}if(n===run){state=s;draw()}},700)}draw()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-open]');if(!b)return;if(b.dataset.tab){const again=tab===b.dataset.tab;tab=b.dataset.tab;most=40;draw();scrollTo({top:0,behavior:again&&!still?'smooth':'instant'})}else show(b.dataset.open)});
