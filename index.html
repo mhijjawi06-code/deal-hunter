@@ -81,7 +81,7 @@ footer{background:var(--deep);padding-block:26px 34px}footer h2{color:var(--sun)
 <div class="row" id="tools"><h2 id="count"></h2><select id="cap" aria-label="الميزانية"></select><select id="sort" aria-label="الترتيب"><option value="">الترتيب المقترح</option><option value="cheap">الأرخص أولًا</option><option value="cut">أعلى خصم أولًا</option><option value="name">حسب الاسم</option></select><button id="lucky">فاجئني</button></div>
 <p id="find" role="status"></p>
 <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><p><button id="more" hidden>عرض المزيد</button></p></main>
-<footer class="in"><h2>صياد العروض</h2><p class="note" id="week"></p><p class="note" id="note"></p></footer>
+<footer class="in"><h2>صياد العروض</h2><p class="note" id="week"></p><p class="note" id="note"></p><p class="note">نحسب عدد مرات فتح التطبيق يوميًا، دون جمع أي بيانات شخصية.</p></footer>
 <button id="up" aria-label="العودة للأعلى"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18V4M5 10l6-6 6 6"/></svg></button>
 <dialog id="dlg" aria-labelledby="dt"><div id="dhead"><div id="dcov"></div><h2 id="dt" dir="ltr" style="text-align:right"></h2></div><div id="verdict"></div><div id="cmp"></div><div class="row buy" id="buy"></div>
 <form id="form"><p><label for="target" id="tl">نبّهني إذا وصل السعر بالدولار لهذا الحد أو أقل</label></p>
@@ -235,6 +235,8 @@ $('pbtn').onclick=async()=>{if(busy)return;const on=!sub;let s=sub;
    sub=s;try{await tell('/sync',wants())}catch(e){sub=null;await s.unsubscribe();throw e}toast('تم تفعيل الإشعارات')}
   else{busy=true;pushBox();await tell('/stop',{endpoint:s.endpoint});await s.unsubscribe();sub=null;toast('تم إيقاف الإشعارات')}
  }catch{toast('تعذّر الاتصال. حاول مرة أخرى.')}finally{busy=false;pushBox()}};
+// one anonymous "opened today" per device per day, for the owner's totals
+if(PUSH)try{const d=new Date().toLocaleDateString('en-CA'),was=localStorage.getItem('deal-hunter-day');if(was!==d)fetch(PUSH+'/hit',{method:'POST',body:['open',was?'':'new',matchMedia('(display-mode:standalone)').matches?'app':''].join()}).then(r=>{if(r.ok)localStorage.setItem('deal-hunter-day',d)}).catch(()=>{})}catch{}
 const jump=id=>{if(id&&game(id)&&!$('dlg').open)show(id)};
 if(can)navigator.serviceWorker.addEventListener('message',e=>jump(e.data?.open));
 // live search goes from the visitor's browser straight to CheapShark

@@ -16,6 +16,7 @@ const setup = db => ready ??= db.batch([
   'CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS devices (endpoint TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, cur TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS watches (endpoint TEXT NOT NULL, app INTEGER NOT NULL, target REAL NOT NULL, sent INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0, checked INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (endpoint, app))',
+  'CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, kind))',
   'CREATE INDEX IF NOT EXISTS watches_app ON watches (app)',
 ].map(q => db.prepare(q))).catch(e => { ready = undefined; throw e; });
 
@@ -132,6 +133,22 @@ async function check(env) {
   console.log('alerts', due.length, 'failed', failed.length);
 }
 
+// daily totals only: each device says once a day that it was opened, with nothing that identifies it
+const today = (t = Date.now()) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Amman' });
+const KINDS = { open: 'فتحوا التطبيق', new: 'جدد', app: 'من أيقونة الشاشة' };
+const OWNER = 'e1f3f56b1b9795889addd64b727ca3142240bb06350af1dfe24808d0afcf1676'; // SHA-256 of the key in the owner's private link
+async function stats(env) {
+  const { results } = await env.DB.prepare('SELECT day, kind, n FROM visits WHERE day >= ?').bind(today(Date.now() - 29 * 864e5)).all();
+  const one = q => env.DB.prepare(q).first('n'), by = {};
+  for (const r of results) (by[r.day] ??= {})[r.kind] = r.n;
+  const [devices, watches, ever] = [await one('SELECT count(*) n FROM devices'), await one('SELECT count(*) n FROM watches'), await one("SELECT coalesce(sum(n), 0) n FROM visits WHERE kind = 'new'")];
+  const rows = Array.from({ length: 30 }, (_, i) => today(Date.now() - i * 864e5)).filter((d, i) => i < 7 || by[d]).map(d => `<tr><td dir="ltr">${d}</td>${Object.keys(KINDS).map(k => `<td>${by[d]?.[k] || 0}</td>`).join('')}</tr>`).join('');
+  return new Response(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>أرقام صياد العروض</title>
+<style>body{margin:0 auto;max-width:560px;padding:24px 16px;background:#22111f;color:#fff6ee;font:16px/1.6 system-ui,Tahoma,sans-serif}h1{color:#ffd447;font-size:26px;margin:0 0 16px}dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;background:#331a2e;border-radius:14px;padding:16px 18px;margin:0 0 24px}dd{margin:0;font-weight:800;font-size:20px;line-height:1.3}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid #54324c;font-variant-numeric:tabular-nums}th{color:#cdb3c4;font-size:14px;font-weight:600}p{color:#cdb3c4;font-size:14px}</style>
+<h1>أرقام صياد العروض</h1><dl><dt>أجهزة فتحت التطبيق منذ بدء العدّ</dt><dd>${ever}</dd><dt>أجهزة فعّلت الإشعارات</dt><dd>${devices}</dd><dt>ألعاب ينتظرون نزول سعرها</dt><dd>${watches}</dd></dl>
+<table><tr><th>اليوم</th>${Object.values(KINDS).map(k => `<th>${k}</th>`).join('')}</tr>${rows}</table><p>كل جهاز يُحسب مرة واحدة في اليوم. الأرقام تقريبية.</p></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+}
+
 export default {
   async fetch(q, env) {
     const h = { 'Access-Control-Allow-Origin': new URL(env.SITE).origin, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
@@ -140,6 +157,16 @@ export default {
     try {
       await setup(env.DB);
       if (path === 'GET /key') return say({ key: (await keys(env.DB)).pub });
+      if (path === 'POST /hit') {
+        const sent = (await q.text()).slice(0, 40).split(','), kinds = Object.keys(KINDS).filter(k => k === 'open' || sent.includes(k));
+        await env.DB.batch(kinds.map(k => env.DB.prepare('INSERT INTO visits VALUES (?, ?, 1) ON CONFLICT (day, kind) DO UPDATE SET n = n + 1').bind(today(), k)));
+        return say({ ok: true });
+      }
+      if (path === 'GET /stats') {
+        const h = await crypto.subtle.digest('SHA-256', enc.encode(new URL(q.url).searchParams.get('k') || ''));
+        if ([...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('') !== OWNER) return say({ ok: false }, 404);
+        return await stats(env);
+      }
       if (path === 'POST /sync' || path === 'POST /stop') {
         const text = await q.text();
         let b;
